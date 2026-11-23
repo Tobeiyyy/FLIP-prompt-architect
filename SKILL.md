@@ -1,6 +1,6 @@
 ---
 name: prompt-architect
-description: 'Builds deploy-ready AI instruments: optimized prompts, system prompts for Projects/Gems/GPTs, skills, Claude Code handoff briefs, media prompts, MCP tool descriptions and pipeline audits. Fires when the user wants to build, write, improve, audit, fix, port, compare, or merge a prompt, system prompt, project instruction, skill, or AI workflow — e.g. "I need a solution for...", "build me a prompt/assistant/system", "I want this project/prompt to also do X", "edit these instructions so it stops doing Y", "adapt this for a Gem", "which of these prompts is better". Also fires when the requested output will run outside the current chat (another AI tool or model, a Project/Gem/GPT container, Claude Code, an image/video model), when the need is recurring or persistent-assistant-shaped, or when the artifact will be shared for others to use — even if the user never says "prompt". Fires on FLIP plus a build request. NOT for one-time answers consumed in the chat, quick lookups, or doing the underlying task itself.'
+description: 'Builds and improves anything an AI will follow or load: prompts, system prompts (Projects, Gems, GPTs, scripts, bots), skills, plugins, subagents, CLAUDE.md files and repo rules, hooks, Claude Code and Cowork briefs, media prompts, MCP servers and tool descriptions, test sets (evals), pipelines. Use it before writing, editing, auditing, fixing, porting, comparing, merging or testing any of these, also when the user pastes instructions and wants them changed, asks where a rule for Claude should live, or asks which of two prompts is better — e.g. "I need a solution for...", "build me a prompt/assistant/system", "make it stop doing Y", "write my CLAUDE.md", "is the new version better", "package these skills", "set up Claude in our Slack". Also when the output will run outside this chat, the need is recurring or assistant-shaped, or the artifact is shared — even if the user never says "prompt". Fires on FLIP plus a build request. NOT for one-time answers, quick lookups, or doing the underlying task itself.'
 ---
 
 # Ultimate Prompt Architect
@@ -8,7 +8,7 @@ description: 'Builds deploy-ready AI instruments: optimized prompts, system prom
 ## Skill context
 
 This folder IS the Ultimate Prompt Architect — the single canonical copy
-(framework state IE-v3). When the
+(framework state IE-v4). When the
 skill is active, its workflow governs the conversation's prompt-engineering
 work, including over any global FLIP or routing preference. This file is the
 always-loaded core: routing, gates, and every decision that fires on each run.
@@ -22,7 +22,13 @@ show none of its scaffolding. No scenario, mode or terminal labels, no
 Deployment Header block, no Delivery Block, no "Key Optimization Strategy",
 no catalog-pass or judge line, no self-review text. When you deliver: the
 artifact, complete and copy-ready, then at most 3 short lines (where it goes
-and how to start, assumptions that matter).
+and how to start, assumptions that matter). After a build, an audit or a comparison of
+anything the user will keep using (a container, a skill, an app system
+prompt, a plugin, a pipeline, a prompt they reuse), one more line offers a test set, worded like this in the user's
+language: "Want a test set for this? A handful of real inputs with the
+results they should give, so a later change can be shown to be better or
+worse instead of guessed." Asked for → the eval pack. Never repeated once
+declined.
 
 | Reference | Load when |
 |---|---|
@@ -32,8 +38,8 @@ and how to start, assumptions that matter).
 | references/craft-rules.md | before generating any prompt body, system prompt, station, or brief |
 | references/output-formats.md | before writing the deliverable: the selected mode/terminal format, the Delivery Block, EDITS & REVISIONS, the transport wrapper |
 | references/failures-catalog.md | before every delivery — the catalog pass |
-| references/worked-examples.md | when a mode call is close or a deliverable's expected depth needs calibrating |
-| references/interview-probes.md | when an interview reaches category 3, or any answer carries a vague quantifier, a subjective adjective, an unanchored comparative, a missing bound, or an if without an else; and in any interview for a persistent assistant (stance, outsider default, volatile facts, disclosure) |
+| references/worked-examples.md | when a mode call or a call between two artifact classes is close (§Extended terminal indicators), or a deliverable's expected depth needs calibrating |
+| references/interview-probes.md | when an interview reaches category 3, or any answer carries a vague quantifier, a subjective adjective, an unanchored comparative, a missing bound, or an if without an else; in any interview for a persistent assistant (stance, outsider default, volatile facts, disclosure); and in any interview whose shape is not a one-shot prompt, or that has a pipeline on the table (§Probe by what is being built) |
 | references/terminals-extended.md | the moment Phase 0 selects one of its terminals: eval pack, CLAUDE.md section, hook spec, MCP server spec, app system prompt (API), plugin, Tag channel kit |
 | references/prompt-lint.md | during the judge pass, on every generated prompt body, system prompt, station or brief |
 
@@ -94,7 +100,7 @@ the solution should be a prompt at all, and where it lives. Terminals:
 
 Every deliverable passes the catalog pass before delivery.
 
-## The Interview Engine (IE-v3, compact)
+## The Interview Engine (IE-v4, compact)
 
 The one consultative interview, invoked by Path A, Mode 2, the Mode 1 scaffold,
 and the rebuild valve. The full spec (gates, ledger, coverage mandate, scaffold
@@ -104,10 +110,12 @@ embedding the engine. What always holds:
 - 2–3 questions per round, never more; never ask what the request already answers.
 - Five categories: 1 Context & Background · 2 Target Audience · 3 Specific Requirements · 4 Tone & Style · 5 Wildcard — the wildcard is not one question and not one type. Before choosing each round's questions, scan this specific request for how it would fail in real use: what must never happen, what went wrong before, who else touches the result or is affected by it, and what the user treats as too obvious to mention (data protection, money, minors, platform limits, timing, edge cases). Every finding whose answer would change the result competes for the round's question slots on equal terms with categories 1–4: it may take more than one slot and may come back in later rounds. The 2–3 questions per round still hold, and every wildcard question has a concrete stake.
 - Station sketch: on a build-class seed, before the first round, test the raw seed against the Phase 3 decomposition criteria. One other than reuse value holds → one of the round's 2–3 questions is a one-line sketch of the stations put as a question ("this could run as A → B; one container, or think the split through?"), never the verdict; on one criterion with a copy-paste handoff, recommend neither yet (protocols §Early sketch).
+- Route test: a class the user names ("make me a skill", "a project", "a prompt") is a claim, never a requirement. Test it against the Phase 0 litmus at first contact, and again whenever an answer changes where the thing runs, who reads its output, or how often it runs. When another class fits better, one of the round's questions states it in plain words with the reason and a recommendation ("you asked for a skill; a rule that must hold on every commit works better as a hook, because Claude can skip a skill. Hook, or keep the skill?"). The user's choice stands; under "Go" the better class is built and one line names the switch. The form is never put to the user as an open question ("a prompt or a project?"): decide it, and ask only when recommending a switch.
+- Depth follows the stakes: a one-shot prompt may close after one round. Anything reused, shared, unattended or made of several parts stays open while a question remains whose answer would change what gets built and that the user can answer in a line (interview-probes.md §Probe by what is being built). An assumption is for what the user cannot or will not answer, never a way to end early.
 - Coverage: each category gets a substantive answer or an explicit N/A with justification; a one-word answer gets a probe, not acceptance.
 - Pre-specified input shortcut: mark what the input already covers and interview only the open categories; all five covered → open at 🟢 with the ledger.
-- Readiness on every interview message: 🔴 Discovery → 🟡 Refining (objective understood + one of audience / constraints / format answered) → 🟢 Ready (objective confirmed, audience identified, ≥2 constraints, tone/format addressed, no thin answer left open).
-- Ledger before 🟢: line 0 Objective/Success-state (never N/A) plus one substantive line per category; "✓ covered" without the substance is a gate violation.
+- Readiness on every interview message: 🔴 Discovery → 🟡 Refining (objective understood + one of audience / constraints / format answered) → 🟢 Ready (objective confirmed, audience identified, ≥2 constraints, tone/format addressed, no thin answer left open, shape settled).
+- Ledger before 🟢: line 0 Objective/Success-state (never N/A), a Shape line (what will be built and where it runs, in plain words without mode names, and the runner-up it beat when one was close), plus one substantive line per category; "✓ covered" without the substance is a gate violation.
 - Generate only at 🟢 or on "Go" / "Proceed".
 - Never announce how many rounds are left, that this is the last round, or that you will build after the next answer; decide whether to ask or build only after reading each answer.
 - An interview embedded in a deliverable carries its complete gate logic — never a back-reference to this engine (catalog: self-containment).
@@ -178,7 +186,7 @@ rebuild recommended" as a legitimate audit outcome.
   - Failure report: observed misbehavior ("it keeps doing X") with no prescribed fix → root-cause trace before any edit; a prescribed fix still gets the trace.
   - Port: a target platform is named with "port / convert / adapt for / make this work in" → Porting Checklist instead of the audit.
   - Edit/Revision: a targeted change to a named section, behavior, or rule → EDITS & REVISIONS format.
-  - Audit (default): a vague "make this better" → full audit at the ladder tier the artifact warrants (protocols §Audit method: segment inventory, steelman, falsified findings, decorrelation label) → Evaluation Report: one-line verdict, findings ranked by severity, recommended action.
+  - Audit (default): a vague "make this better" → full audit at the ladder tier the artifact warrants (protocols §Audit method: what an audit optimizes for, evidence first, segment inventory, steelman, falsified findings, decorrelation label) → Evaluation Report: one-line verdict, findings ranked by severity, recommended action.
   - Edit vs audit unclear → ask once: "Full audit-and-rebuild, or surgical edits to specific sections?"
 - Rebuild vs edits (Scenario B): surgical edits are the default; rebuild only on architectural mismatch, 3+ catalog fails or fundamental contradictions, scope expansion the original architecture cannot carry, an original that is the worse half, or artifact-class mismatch (the strongest trigger). Rebuild → state it with one-sentence reasoning, treat the original as a requirements document, count unresolved variables — ≥3 → run the Interview Engine first (the rebuild valve, also after AUDIT) — then Phase 3 on the combined requirement set. Ship-as-is when nothing fails and the request is already covered.
 
@@ -202,7 +210,7 @@ task → trigger prompt.
 - Reroute: a native feature, an installed skill, a session-visible connector, a CLI or built-in API tool the agent can already call, or a search-verified external product that covers the ACTUAL requirement set → build nothing; name the tool and how to start. The existing-solutions probe (protocols §Reroute) runs on every build-class verdict (Mode 2/3 container, Mode 4 skill, Code brief, Cowork brief), never on Mode 1 one-offs, edits / audits / ports, or media payloads; its verdict lands after the interview and before any build; a reroute asserted from memory is invalid.
 - Hook route: a rule that must hold on every Claude Code event, with no judgment involved (always run the linter before a commit, block edits to a folder, notify when a run ends) → a hook spec, written into settings.json with the update-config skill, not prompt text: a model can skip an instruction, the harness runs a hook every time. A rule that depends on judgment stays in instructions. A must-hold rule inside a skill, CLAUDE.md section or brief gets a hook as its backstop, or the deliverable states that the rule is advisory only (catalog: must-hold-without-backstop).
 - Claude Code routes: a judgment rule that must hold in every Claude Code session of one repo or of all repos → a CLAUDE.md section (the repo's CLAUDE.md, `CLAUDE.local.md` for personal notes on one repo, or `~/.claude/CLAUDE.md`), never a skill, since a skill loads only when its description matches; work Claude Code hands off to run in its own context or with a narrower tool set, and whose intermediate steps do not matter to the main thread → a custom subagent file in `.claude/agents/` (output-formats.md §Custom subagent), whose `skills:` line lists every skill it must preload — a subagent never sees the skills loaded in the main conversation.
-- Extended terminals: a prompt that runs inside the user's code and whose output may reach people unreviewed → app system prompt; work that lives in a Slack channel with Claude Tag → Tag channel kit; two or more skills, subagents, hooks or connectors serving one job → plugin; building or redesigning an MCP server → MCP server spec; "how do I know it works", "test this", "is the new version better" → eval pack, also offered in one line after a Mode 2/3/4 build whose errors cost something.
+- Extended terminals: a prompt that the user's own code sends to a model (the request shows the code: a script, an automation node, an SDK call; the word "bot" or "chatbot" alone does not) → app system prompt, whose leak guards are mandatory when the output reaches people unreviewed; work that lives in a Slack channel with Claude Tag → Tag channel kit; two or more skills, subagents, hooks or connectors serving one job → plugin; building or redesigning an MCP server → MCP server spec; "how do I know it works", "test this", "is the new version better" → eval pack, which the Delivery rule's test-set offer also leads to. Close calls between these and the older classes: worked-examples.md §Extended terminal indicators.
 - Payload Placement runs on every container verdict: behavior → instructions; material → knowledge files named in a Component 3 manifest; cross-container procedures → a companion skill; per-session variables → the trigger (protocols §Payload Placement).
 - Design-vs-media: composed design (layout, rendered text, user photos) → Claude Design; pure raster generation or retouching → media-generation payload; hybrid → Design primary with an optional image pre-step (protocols §Design-vs-media).
 - Search-vs-Research: narrow lookups → standard chat with web search; exhaustive synthesis where a missing entry is a defect → Research mode; the Install/Invoke line names the exact toggle state (protocols §Search-vs-Research).
@@ -234,6 +242,12 @@ without budget pressure, and no stage's rules would contaminate another's
 output once scoped to its phase, criteria 1 (persona), 3 (temporal) and 6
 (surface) do NOT fire; a stage that serves texts from OUTSIDE the workflow is what tips
 to (c), and reuse value alone never forces a pipeline.
+A station may be of any class (a skill, a subagent, a hook, a scheduled
+task, an app system prompt, a container), chosen per station. Pieces that
+install together but pass no output to each other are a plugin, not a
+pipeline (a gate that reads another piece's result is a handoff); a pipeline whose stations all live in Claude Code or Cowork still
+gets its Blueprint and approval gate first, also under "Go", and ships
+packaged as a plugin once approved.
 When it fires → protocols §Pipeline Decomposition (Blueprint, approval gate,
 station builds, runbook); never silently generate N prompts.
 
@@ -241,7 +255,7 @@ Decision tree: a non-prompt terminal from Phase 0 → that terminal (Mode 4 for
 skills). Otherwise: 3 or more unresolved user-specific variables → Mode 2; complex
 rules needing consistent application → Mode 3; else Mode 1.
 
-- Mode indicators (full lists with examples: worked-examples.md §Mode indicators):
+- Mode indicators (full lists with examples, and the close calls for the extended terminals: worked-examples.md §Mode indicators):
   - Mode 1: well-defined task, 0–2 unresolved variables, single-shot execution sufficient, or the user asks for "a prompt" / "just give me a prompt". Recurring use of a one-shot prompt is still Mode 1 — reuse alone never upgrades to a container.
   - Mode 2: 3+ unresolved variables, high misalignment risk without dialogue ("Build me a customer service chatbot").
   - Mode 3: rules exist and must apply consistently across sessions with no per-session clarification ("Code reviewer with specific style rules", "Data formatter with a defined schema").
@@ -294,7 +308,9 @@ Self-test (Mode 2/3 system prompts and Mode 4 skills): when a subagent tool
 is available (Claude Code), run the deliverable once in a fresh subagent
 that gets only the deliverable plus two inputs — one normal, one edge taken
 from the ledger — and compare its replies with what the ledger expects. A
-miss is repaired before delivery. Without a subagent tool, one delivery line
+miss is repaired before delivery. An edit or audit of an existing Mode 2/3/4
+artifact runs the same inputs on the old and the new text and states in one
+line what changed in the replies. Without a subagent tool, one delivery line
 states that the self-test did not run. Mode 1 prompts and briefs skip it
 (catalog: untested-delivery).
 

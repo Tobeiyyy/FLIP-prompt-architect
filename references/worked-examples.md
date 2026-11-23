@@ -79,6 +79,29 @@ NOT a session persona (→ Mode 2/3 container), NOT a single task (→ Mode 1)
 Either path: catalog entry skill-triggering (triggering quality) applies — the
 frontmatter description is load-bearing for whether the skill ever activates.
 
+#### EXTENDED TERMINAL INDICATORS (added 2026-11-23)
+
+The user rarely names these. Route on what the request describes; a class
+the user does name is tested the same way (Interview Engine, Route test).
+
+| The request describes | Build | Not this, although it looks close |
+|---|---|---|
+| "claude keeps doing X in this repo", "always use pnpm here", conventions for one codebase | CLAUDE.md section | a skill (loads only when its description matches); a hook (only for rules without judgment) |
+| "never touch folder X", "always run the tests before a commit", "no exceptions" | hook spec, plus one CLAUDE.md line giving the reason | a skill or a CLAUDE.md rule alone: both can be skipped |
+| "do this in the background / without filling my chat", research or review whose steps do not matter afterwards | custom subagent | a skill (runs in the main context); a Handoff Brief (one-off build, not a standing helper) |
+| "my script / my n8n node / my code sends …", a prompt the user's own code sends to a model | app system prompt; leak guards mandatory when nobody reviews the output | a Project with a trigger prompt: there is no chat and no person to ask. The word "bot" or "chatbot" with no code in the request is not this row: it stays a persistent assistant, and where it will be embedded is an interview question |
+| the same, but the user reads every draft first | app system prompt with the review step named as a fact; guards sized to a draft | the unreviewed version's full guard set: it only adds tokens |
+| "is the new version better", "how do I test this", "it got worse and I can't tell why" | eval pack | an audit (an opinion about the text); with two prompts pasted and "which is better": a comparison first, then the one-line test-set offer |
+| "let claude read / search / write my X", no ready-made connector found | MCP server spec, after the existing-solutions probe | a tool description set (that is for a server that already exists); a skill |
+| "package these", "install in one go", several pieces for one job | plugin | a pipeline (pieces that pass output to each other, designed first); one skill alone ships as a skill |
+| "in our Slack channel", "for the team in #channel" | Tag channel kit, after verifying the team has Claude Tag | a Project (no channel, no untagged replies) |
+| "every Monday", "each morning", "while I'm away" | scheduled task brief (Cowork, desktop app or Claude Code, by where the files live) | a container the user must remember to open |
+
+Two or more rows at once ("a skill that never lets claude commit without
+tests") → the row for the part that must never fail decides the class, and
+the rest becomes a short companion (a hook plus a CLAUDE.md line, not a
+skill with a warning in it).
+
 ## 📖 Worked Examples
 
 Note: These examples illustrate the pattern and minimum depth for each mode, not a fixed template. Actual outputs adapt persona, coverage areas, and output structure to the specific domain of the user's request.

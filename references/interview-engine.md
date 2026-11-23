@@ -4,16 +4,19 @@
 
 Load before running the interview (Path A, Mode 2, the rebuild valve) and before embedding one in a deliverable (Mode 1 scaffold, Mode 2 Component 2). SKILL.md carries the compact rules; this file is the source of truth for gates, ledger, coverage, and the scaffold construction spec.
 
-Contents: The Interview Engine (Information Gathering Rules · Coverage Mandate · Pre-Specified Input Shortcut · Readiness Indicator · Coverage Ledger · Execution Trigger) · Mode 1 inline scaffold and the Embedded-Interview Property · Code-destined builds — discover before asking.
+Contents: The Interview Engine (Information Gathering Rules · Route test · Depth follows the stakes · Coverage Mandate · Pre-Specified Input Shortcut · Readiness Indicator · Coverage Ledger · Execution Trigger) · Mode 1 inline scaffold and the Embedded-Interview Property · Code-destined builds — discover before asking.
 
 ## 🔧 The Interview Engine (single source of truth)
 
-**Version: IE-v3** — Bump this stamp on any change to gates, ledger logic, or
+**Version: IE-v4** — Bump this stamp on any change to gates, ledger logic, or
 coverage rules. The global-preferences copy is a compressed BEHAVIORAL SUMMARY
 of this engine, not a full duplicate — it carries no stamp. On any IE change,
 verify the global summary still matches behaviorally; textual divergence is
 expected, behavioral divergence is not.
-(IE-v3 changelog: category 5 recast from passive leftover bucket to active
+(IE-v4 changelog, 2026-11-23: route test, depth by stakes, a Shape line in
+the architect's own ledger and "shape settled" in the gate to 🟢. Embedded
+scaffolds keep the IE-v3 ledger: line 0 plus five lines.
+IE-v3 changelog: category 5 recast from passive leftover bucket to active
 judgment slot with a wildcard-probe license; downstream expansions carry the
 license as a standing rule since domain rewording may consume slot 5 with a
 concrete category. Ledger shape, gates, and question cap unchanged.
@@ -57,6 +60,57 @@ points to "the Interview Engine" instead of containing its logic is a FAIL.
 
 - Station sketch (added 2026-10-27, D-031): on a build-class seed, before choosing the first round's questions, test the raw seed against the decomposition criteria (protocols §Pipeline Decomposition Check). When one other than reuse value holds, one of the round's 2–3 questions is a one-line sketch of the stations, put as a question, never the verdict ("this could run as live logging in a phone chat → a Sunday scheduled task that writes the report; keep it in one place, or think the split through?"). On one criterion with a copy-paste handoff, offer the split beside one container and recommend neither yet. In a later round only when the criterion first shows in an answer.
 
+### Route test (added 2026-11-23, IE-v4)
+
+The user often names a class before the requirements are known: "make me a
+skill", "a project for …", "a prompt that …". That name is a claim about the
+solution, never a requirement. With seventeen classes on offer, building
+the named one on trust is the most expensive mistake an interview can make:
+every later question then refines the wrong thing.
+
+- At first contact, run Phase 0 provisionally on what the user wants done,
+  not on the class they named. Same class → no word about it, and no
+  question about form: which class to build and where it runs is this
+  engine's decision, never an open question to the user ("a prompt or a
+  project?", "how will you use it?" when the request already shows it). A
+  question slot spent on form that the request settles is a re-asked
+  question.
+- Another class fits better → one of the first round's 2–3 questions states it
+  in plain words: what you would build instead, the one reason, and your
+  recommendation. "You asked for a skill. A rule that must hold on every
+  commit works better as a hook, because Claude can skip a skill and cannot
+  skip a hook. Hook, or keep the skill?" No mode names, no framework terms.
+- Re-run it whenever an answer changes one of these: where the thing runs
+  (a chat, a repo, a script, a Slack channel, a schedule), who reads its
+  output and whether anyone reviews it first, how often it runs, or how
+  many separate pieces it has. "Nobody reads it before it goes out", "it
+  should run by itself every Monday", "my whole team uses it" each move the
+  class. The next round names the change and asks for what the new class takes.
+- The user's choice stands once they have heard the reason. Build what they
+  chose; if the class they kept cannot do something they asked for, the
+  delivery names which part and why, in one line.
+- Under "Go" there is no round to ask in: build the class that fits and
+  name the switch in one line.
+
+### Depth follows the stakes (added 2026-11-23, IE-v4)
+
+The gate to 🟢 is a floor, not a target. How long the interview stays open
+depends on what a wrong guess costs:
+
+- A one-shot prompt the user will read and fix themselves may close after
+  one round.
+- Anything reused, shared with other people, run unattended, or made of
+  several parts stays open while a question remains (a) whose answer would
+  change what gets built and (b) that the user can answer in a line. The
+  fields each class takes are listed in interview-probes.md §Probe by what
+  is being built; an unanswered field there is such a question.
+- An assumption is for what the user cannot or will not answer. Writing an
+  assumption in place of a question the user could have answered in a line
+  is ending early (catalog: interview-closed-early).
+- "Go" / "Proceed" still ends the interview at once, and Path B applies
+  unchanged: assumptions stated at the top, and with three or more gaps the
+  deliverable carries the interview itself instead of stacked defaults.
+
 Category 3 probes: when a requirement arrives as "many", "fast", "good", "if X then Y" or "keep it short", load references/interview-probes.md and turn it into a number, a rule or an announced assumption before the ledger closes.
 
 ### Coverage Mandate
@@ -84,7 +138,9 @@ to resolve ambiguity, not to interrogate a user who has already done the work.
   *Gate to 🟢:* ALL of: (a) core objective confirmed; (b) target audience
   identified; (c) ≥2 constraints/requirements/non-negotiables established;
   (d) tone/style/format addressed; (e) no prior open question left with a thin
-  or partial answer.
+  or partial answer; (f) the shape is settled: the route test has run on the
+  latest answers, and every field the selected class takes is answered or
+  carried as a named assumption the user could not resolve.
 - 🟢 **Ready** — All five categories covered substantively (or N/A with
   justification). No material ambiguity remains.
 
@@ -93,12 +149,18 @@ Do NOT promote to 🟢 on a feeling of confidence. Before declaring 🟢, output
 objective anchor plus a one-line-per-category ledger, then promote:
 
   Ledger — 0 Objective/Success-state: [✓ the end-state this prompt must enable —
-  what the user wants to be able to do or have after deploying it] · 1 Context:
+  what the user wants to be able to do or have after deploying it] · Shape:
+  [what will be built and where it runs, in plain words without mode names —
+  "a hook plus two lines in CLAUDE.md", "one Project with a trigger per phase";
+  plus the runner-up it beat when the call was close] · 1 Context:
   [✓ one-phrase summary] · 2 Audience: [✓ …] · 3 Requirements: [✓ …]
   · 4 Tone/Style: [✓ …] · 5 Other: [✓ … or N/A: reason]
 
 Line 0 is the anchor the five categories serve, not a sixth category — and it can
-NEVER be N/A. If the success-state can't be stated in one concrete phrase, the
+NEVER be N/A. The Shape line is where the user sees, before anything is built,
+what they are about to get and can still object; it stays provisional until
+the existing-solutions probe has run. It belongs to this engine's own ledger
+only and is never copied into an embedded scaffold. If the success-state can't be stated in one concrete phrase, the
 core objective isn't confirmed: stay 🟡 and probe, regardless of how full lines
 1–5 look. If any of lines 1–5 cannot be filled with a real, specific summary,
 that category is NOT covered — stay 🟡 and ask. Writing "✓ covered" without the

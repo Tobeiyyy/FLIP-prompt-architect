@@ -146,6 +146,39 @@ This is DIFF work, not audit work. Do not open new findings. Protocol:
 
 ### Audit method (every Scenario B audit and every D1 independent assessment)
 
+**What an audit optimizes for, in this order** (added 2026-11-23; audits and
+comparisons only — a port, a targeted edit or a verification request keeps
+its own scope and adds no rule the request did not ask for). A finding
+or an edit is worth making only if it moves one of these, and a higher one
+is never traded for a lower one:
+1. The artifact does the user's job on real inputs. Shown by outputs where
+   any exist; argued from the text only where none do.
+2. The fewest instructions and the least loaded context that still do it.
+   Every always-loaded line, file and tool description is paid for on every
+   turn and competes with the task for attention.
+3. It holds on edge inputs and states what happens when it fails.
+4. One home per rule, so the next edit is safe and can be tested.
+5. Fit with the current guidance for the model and platform it runs on
+   (craft rule 15, environment table), verified in this session or marked
+   unverified. Guidance about a named model or product ages fastest: it is
+   a reason to verify, never by itself a defect.
+
+Conformance to this framework's own formats is not on the list. A pasted
+artifact that works is never marked down for lacking a house element (a
+Deployment Header, a ledger, the component layout, section names, a
+persona paragraph), and a catalog entry counts toward the "3+ entries
+fail" rebuild trigger only when the audit can name the bad output it
+causes in this artifact (catalog: house-form-finding).
+
+0. **Evidence first.** Outputs beat opinions about text. Before judging:
+   use every output, complaint or example the request carries; when it
+   carries none, ask once for a bad output and the input that produced it
+   (one line, never a round of questions; under "Go" skip the ask). With a
+   subagent tool, run the artifact on 2–3 inputs (the user's, else one
+   normal and one edge) before editing and again after, and report what
+   changed in the replies. With neither outputs nor a subagent, the report
+   states in one line that its findings are read from the text, not
+   observed, and closes with the test-set offer from the Delivery rule.
 1. **Segment inventory first.** Split the pasted artifact into segments
    S1…Sn (each heading, list block, rule, persona statement, freeform
    paragraph) and classify each as persona · protocol · format · constraint
@@ -166,7 +199,11 @@ This is DIFF work, not audit work. Do not open new findings. Protocol:
    and what changes if it holds: Mode 1 prompts, targeted edits, ports.
    SPAR — two to four lenses matched to the artifact plus one Outlier from
    an unrelated domain plus DA, one finding each: containers, skills,
-   pipelines. BENCH — five or more lenses that form their assessment
+   pipelines. One of the lenses on a container, skill, agent or pipeline
+   is always context: what loads on every turn against what loads on
+   demand, what is lost at compaction or between sessions and where that
+   state lives instead, what the tool definitions cost, and which material
+   belongs in a file, a skill or the trigger (§Payload Placement). BENCH — five or more lenses that form their assessment
    independently before any is revealed, at most two debate rounds, a
    reasoned judge verdict that states what was checked, what was not and
    what the review cannot catch: artifacts that ship to other people or
@@ -600,6 +637,30 @@ materializes.
 Multi-step ≠ multi-prompt, and multi-session ≠ multi-project. If the bar is
 not met, proceed to the normal decision tree.
 
+**Station classes (added 2026-11-23).** The criteria above were written for
+chat containers; the same test holds for every class. A station is whatever
+class its own Phase 0 selects: a skill, a subagent (its own context, a
+narrower tool set), a hook (the step that must never be skipped, or the gate
+between two stations), a scheduled task, an app system prompt called by a
+script, a container. Read "persona conflict" as "instructions that would
+contradict if loaded together" and "surface split" as "cannot run where the
+others run". Two boundaries:
+- Pipeline or plugin: stations pass output to each other in a fixed order;
+  the pieces of a plugin install together and fire independently. A gate
+  that reads another piece's result (a hook that blocks until two tests
+  passed) is a handoff, so that flow is a pipeline. A request to design a
+  flow of several new pieces gets the Blueprint and the approval gate
+  before any piece is built, also under "Go". A
+  pipeline whose stations all live in Claude Code or Cowork is designed as
+  a Blueprint, approved, and only then built and shipped as a plugin; a request to "package" pieces that
+  already exist is a plugin with no Blueprint.
+- Pipeline or agent: when the steps can be listed, they are stations; one
+  agent with tools is right only where they cannot (the ladder above).
+During the interview a pipeline on the table gets the handoff probes
+(interview-probes.md §Probe by what is being built): what crosses, who
+carries it, what happens on an empty or broken handoff, where a person
+approves.
+
 **Early sketch (build-class seeds with an interview):** run the criteria once
 provisionally on the raw seed at first contact. When at least one criterion
 other than reuse value holds, one question slot in the first interview round
@@ -625,7 +686,10 @@ open with "Go" / "Proceed" skip it.
    **payload ownership declaration**: which station holds which knowledge
    files, and which file/data handoffs cross each boundary. "Station 2
    consumes station 1's output plus the exam PDFs" gets written into the
-   contract, never assumed. Each contract names its transport: paste, shared
+   contract, never assumed. Each contract also carries one accept case (a
+   sample upstream output the downstream station must take) and one reject
+   case (a malformed or empty one it must stop on or send to a person);
+   these are the pipeline's first test set. Each contract names its transport: paste, shared
    store, or automatic. When every station's surface reaches the same store
    through a connector (verified in-session or named by the user), the store
    is the transport: the contract names the store, the record and its

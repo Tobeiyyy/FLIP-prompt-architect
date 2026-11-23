@@ -8,7 +8,7 @@ Every terminal here opens with the Deployment Header and closes with the Deliver
 
 ## Eval pack
 
-Selected when the user asks how to know a prompt, skill or assistant works ("test this", "is the new version better", "build evals for X"), and offered in one line after a Mode 2/3/4 build whose errors would cost something. Sources: Claude Academy, Introduction to evals (all four lessons); Building with the Claude API › Prompt evaluation; AI-native SDLC playbook › Continuous evals in CI; Tool use with the Messages API › `creating-tools-that-claude-picks`; read 2026-11-23.
+Selected when the user asks how to know a prompt, skill or assistant works ("test this", "is the new version better", "build evals for X"), and when the user takes up the test-set offer that closes every build or audit of a reused artifact (SKILL.md, Delivery rule). The pack is how "better" stops being an opinion: without it, every later edit to the artifact is a guess. Sources: Claude Academy, Introduction to evals (all four lessons); Building with the Claude API › Prompt evaluation; AI-native SDLC playbook › Continuous evals in CI; Tool use with the Messages API › `creating-tools-that-claude-picks`; read 2026-11-23.
 
 Deliver one fenced block per file:
 1. **Accuracy floor** — one line derived from the cost of a wrong output ("a wrong price reaches a customer → 0 tolerated on the price field; tone misses → 1 in 10"). Ask for the cost when the interview did not settle it. A case counts as passed only when every graded field passes.
@@ -64,7 +64,7 @@ Before building: a ready-made MCP server for the service, or a CLI the agent can
 
 ## App system prompt (API-shipped)
 
-Selected when the prompt runs inside the user's code (a bot, an SMS or e-mail sender, a pipeline step, a Managed Agent) and its output may reach people without a human reading it first. Sources: Claude Academy, tutorial Write a prompt your app can ship; Claude Platform 101 › Choosing the right model, Context management, What is thinking; Building with the Claude API › Prompt caching; read 2026-11-23.
+Selected when the user's own code sends the prompt to a model and the request shows that code (a script, an SMS or e-mail sender, an automation node, a pipeline step, a Managed Agent). A "chatbot" with no code in the request stays a persistent assistant. When its output reaches people without a human reading it first, every guard below is mandatory; when a person reads each draft, the review step is stated as a fact in the Context part and the guards shrink to what a reviewer would miss. Sources: Claude Academy, tutorial Write a prompt your app can ship; Claude Platform 101 › Choosing the right model, Context management, What is thinking; Building with the Claude API › Prompt caching; read 2026-11-23.
 
 The prompt carries three parts, in this order, each written as facts or rules with reasons:
 - **Context** (facts): the channel and its rendering (SMS, push, a UI field, an e-mail), who reads the output, and whether anyone reviews it before it goes out.

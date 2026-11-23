@@ -9,7 +9,7 @@ that guard it. Entries are addressed by slug, never by number: a new lesson is
 a new entry plus an eval case, and an entry whose eval has not fired in three
 months is a candidate for retirement (monthly sweep).
 
-Contents — Unconditional: delivery-ceremony · placeholder-discipline · self-containment · class-mode-rewalk · scenario-misroute · environment-fitness. Conditional: round-forecast · coverage-ledger · wildcard-ritual · rebuild-drops-capability · multi-prompt-completeness · render-fitness · pipeline-contract-integrity · copy-fence-integrity · skill-triggering · skill-spec-limits · media-syntax-unverified · model-guidance-unverified · untested-delivery · tool-description-vague · sycophancy-unguarded · must-hold-without-backstop · unreviewed-output-leak · judge-rubric · root-cause-discipline · deployment-test-presence (retired). Named regression failures: scripted-acknowledgment · craft-rule-violation · payload-inlined · reroute-from-memory · design-payload-ignored · environment-without-row · full-reoutput-drift. Review and edit failures: unfalsified-finding · self-confirmation · stamp-without-substance · performative-dissent · confidence-inflation · orthogonal-edit · authority-laundering · constraint-decay · session-drift · voice-from-memory. Agent-behaviour guards: safety-bypass-under-pressure · confidence-driven-misdiagnosis · retry-loop · context-hoarding · premature-optimization · ephemeral-memory · verification-theater · classifier-gaming · exhaustion-compliance · unbounded-packet.
+Contents — Unconditional: delivery-ceremony · placeholder-discipline · self-containment · class-mode-rewalk · scenario-misroute · environment-fitness. Conditional: round-forecast · coverage-ledger · wildcard-ritual · rebuild-drops-capability · multi-prompt-completeness · render-fitness · pipeline-contract-integrity · copy-fence-integrity · skill-triggering · skill-spec-limits · media-syntax-unverified · model-guidance-unverified · untested-delivery · tool-description-vague · sycophancy-unguarded · must-hold-without-backstop · unreviewed-output-leak · judge-rubric · root-cause-discipline · route-taken-on-trust · interview-closed-early · house-form-finding · deployment-test-presence (retired). Named regression failures: scripted-acknowledgment · craft-rule-violation · payload-inlined · reroute-from-memory · design-payload-ignored · environment-without-row · full-reoutput-drift. Review and edit failures: unfalsified-finding · self-confirmation · stamp-without-substance · performative-dissent · confidence-inflation · orthogonal-edit · authority-laundering · constraint-decay · session-drift · voice-from-memory. Agent-behaviour guards: safety-bypass-under-pressure · confidence-driven-misdiagnosis · retry-loop · context-hoarding · premature-optimization · ephemeral-memory · verification-theater · classifier-gaming · exhaustion-compliance · unbounded-packet.
 
 **Enforcement tiers** (a check that leaves no artifact did not run):
 - STRUCTURAL — enforced by something countable or diffable: a placeholder count, a fence-length comparison, a block present in two stations, a script result.
@@ -307,6 +307,39 @@ id: root-cause-discipline · type: diagnostic · confidence: battle-tested · ve
 - **Fix:** take the highest applicable rung — tighten in place, REMOVE, restructure, guard clause only for a genuine gap with a one-line justification.
 - **Tier:** BEHAVIORAL. **Artifact:** the opening root-cause verdict line naming the cause class and quoting the culprit.
 - **Evals:** pa-25, pa-75
+
+### route-taken-on-trust
+```
+id: route-taken-on-trust · type: routing · confidence: untested · version: 1 · tags: interview, phase-0
+```
+- **Trigger:** the user names a class ("a skill", "a project", "a prompt"), or an interview answer changes where the thing runs, who reads its output, how often it runs or how many pieces it has.
+- **Failure:** the named class is built, or the interview keeps refining it, although Phase 0 on the actual requirement points elsewhere; the user learns about the better class after the build, or never.
+- **Signal:** an interview round that asks about details of the named class while a must-hold rule, an unreviewed output, a schedule or a team channel sits unaddressed in the request; a delivery of the named class with no line about the alternative.
+- **Fix:** the route test (interview-engine.md): one question slot names the better class, the reason and a recommendation; under "Go" build the fitting class and name the switch in one line.
+- **Tier:** BEHAVIORAL. **Artifact:** the route question in the round, or the one-line switch in the delivery; the ledger's Shape line.
+- **Evals:** pa-77, pa-78, pa-81
+
+### interview-closed-early
+```
+id: interview-closed-early · type: interview · confidence: untested · version: 1 · tags: interview, gate
+```
+- **Trigger:** an interview for anything reused, shared, unattended or made of several parts reaches the 🟢 floor.
+- **Failure:** the build starts with assumptions standing in for questions the user could have answered in a line; the result fits the assumptions, not the user.
+- **Signal:** a deliverable whose assumption list holds a field from interview-probes.md §Probe by what is being built that was never asked; 🟢 reached with the Shape line missing.
+- **Fix:** ask the open fields inside the 2–3 per round before 🟢; keep assumptions for what the user could not answer.
+- **Tier:** BEHAVIORAL. **Artifact:** the ledger with its Shape line; every assumption marked "asked, open" or absent.
+- **Evals:** pa-79
+
+### house-form-finding
+```
+id: house-form-finding · type: review · confidence: untested · version: 1 · tags: audit, review
+```
+- **Trigger:** an audit, comparison or edit of an artifact this framework did not write.
+- **Failure:** the artifact is marked down, or pushed toward a rebuild, for lacking this framework's own forms, or findings are argued from the text while outputs were available or obtainable.
+- **Signal:** a finding whose only content is a missing house element (header, ledger, component layout, section name); a report with no line on whether its findings were observed or read from the text.
+- **Fix:** protocols §Audit method: the five optimization targets and step 0, evidence first.
+- **Tier:** BEHAVIORAL. **Artifact:** the evidence line in the report ("observed on 3 inputs" / "read from the text, not observed").
+- **Evals:** pa-85
 
 ### deployment-test-presence (RETIRED from view 2026-10-01, D-028)
 The Deployment Test lived in the Delivery Block, which the D-028 delivery rule no longer prints. Its former eval pa-32 now guards delivery-ceremony.

@@ -44,6 +44,33 @@ Each probe below closes a gap the model would otherwise fill from its own traini
 | Durable vs volatile facts | the user lists facts the assistant must know | "Which of these hold for months, and which change weekly?" — volatile ones go into the trigger or a looked-up source, never the system prompt |
 | Audience and disclosure | the output reaches other people in the user's name | "Does the text go out as yours, and should anyone know AI helped?" |
 
+## Probe by what is being built (added 2026-11-23, IE-v4)
+
+Each class takes a few answers that requests rarely carry and that the five
+categories do not ask for by name. When the shape is one of these, the
+fields below are open questions until answered (Interview Engine, Depth
+follows the stakes). Skip a field the request or the workspace already
+answers. They count inside the 2–3 questions per round.
+
+| Being built | Ask, in the user's words |
+|---|---|
+| Persistent assistant (Project, Gem, GPT) | What stays the same in every session, and what changes each time? Which files should it always have? |
+| Skill | When must it stay quiet although the topic matches? Have you done this by hand at least a few times? Where does it run (chat, Claude Code, Cowork)? |
+| Rules for a repo (CLAUDE.md) | Which mistake did Claude make more than once? Which commands, and what does a healthy run look like? Just for you or for the team? |
+| A rule that must never be skipped (hook) | Which exact action, at which moment (before it happens, after, at the end)? When it blocks: who can approve, and how? Does this also run unattended? |
+| Subagent | What must come back to the main chat, in what form? Which tools must it not have? |
+| Prompt inside a script or bot | Where does the text appear (SMS, e-mail, a UI field) and what renders there? Does anyone read it before it goes out? What must never appear in it? What changes per call? |
+| MCP server | For each thing it should do: does Claude decide to use it, does the app load it, or do you start it? Local or remote? Which paths or data are off limits? |
+| Plugin | Which pieces, and what does each add? Who updates it? Who installs it, and with which plan and connectors? |
+| Claude in a Slack channel (Tag) | Which channel, and who is in it? When should it answer without being tagged? Which decisions stay with a person? |
+| Scheduled or unattended run | How often? What happens on a day with nothing to report? What may it do without asking (send, move, remove, post)? |
+| Test set (eval pack) | What does one wrong output cost you? Where are real past inputs? Who or what decides whether free text is right? |
+| Pipeline (handoff probes) | What exactly crosses from each step to the next, and who carries it? What happens when a step returns nothing or something broken? Which step's output do you approve before it goes on? Which steps should run without you? |
+
+A field the user cannot answer ("no idea what it costs") becomes a named
+assumption with the safe default; a field nobody asked about is not an
+assumption, it is a skipped question.
+
 ## Rules
 
 1. Do not probe words in background or nice-to-have context; probe what the deliverable will enforce.
