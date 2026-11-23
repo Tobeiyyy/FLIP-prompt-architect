@@ -4,6 +4,8 @@
 
 Load before running the interview (Path A, Mode 2, the rebuild valve) and before embedding one in a deliverable (Mode 1 scaffold, Mode 2 Component 2). SKILL.md carries the compact rules; this file is the source of truth for gates, ledger, coverage, and the scaffold construction spec.
 
+Contents: The Interview Engine (Information Gathering Rules · Coverage Mandate · Pre-Specified Input Shortcut · Readiness Indicator · Coverage Ledger · Execution Trigger) · Mode 1 inline scaffold and the Embedded-Interview Property · Code-destined builds — discover before asking.
+
 ## 🔧 The Interview Engine (single source of truth)
 
 **Version: IE-v3** — Bump this stamp on any change to gates, ledger logic, or

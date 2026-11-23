@@ -29,6 +29,13 @@ flowchart TD
 | A complete, sourced overview of a topic | A research prompt | Research mode | As for one-shot prompts |
 | A job that runs on its own (every Monday, go through my inbox) | A task brief | Cowork, scheduled tasks | No, it carries a fixed plan and a check for when it is done |
 | Tools a model can call | Tool and parameter descriptions | MCP servers, function definitions | No |
+| An MCP server of your own | A server spec (tools, resources, prompts) and a build brief | Claude Code | As for software |
+| Rules Claude Code should follow in a repo | A CLAUDE.md section, plus a hook spec for any rule that must never be skipped | Claude Code | No |
+| Work Claude Code hands off to its own context | A subagent file | Claude Code | No |
+| Several skills, subagents and hooks as one install | A plugin | Claude Code, Cowork | No |
+| A prompt inside your own script or bot | An app system prompt | The Claude API | No |
+| Claude working in a team Slack channel | A channel kit: instructions, routines, a request template | Claude Tag | No |
+| A way to tell whether a prompt or skill works | An eval pack: test cases, graders, a run recipe | Wherever the prompt runs | No |
 
 Any artifact can carry the interview. It goes in where the person using the result will lack context the build had, and stays out where nobody is there to answer or the target already asks on its own.
 
@@ -36,7 +43,7 @@ Each route with a real example from the test set: [How it works](docs/how-it-wor
 
 ## This repo is a mirror
 
-The canonical copy lives in the author's private vault as a skill folder: `SKILL.md` (always loaded: routing, gates, the catalog pass) plus `references/` (the Interview Engine spec, interview probes, protocols, environment table, craft rules, output formats, prompt lint, the failures catalog, worked examples), loaded on demand. After every framework edit those files are copied here unchanged, and nobody edits this repo directly. Until 2026-09-19 it was one 2,670-line `SKILL.md`; that version is in this repo's history up to commit 0fcfdcf.
+The canonical copy lives in the author's private vault as a skill folder: `SKILL.md` (always loaded: routing, gates, the catalog pass) plus `references/` (the Interview Engine spec, interview probes, protocols, environment table, craft rules, output formats, prompt lint, the failures catalog, worked examples, the extended terminals), loaded on demand. After every framework edit those files are copied here unchanged, and nobody edits this repo directly. Until 2026-09-19 it was one 2,670-line `SKILL.md`; that version is in this repo's history up to commit 0fcfdcf.
 
 `evals/` holds the regression set and its scoring rubric: the vault's set minus two reference cases that compare against private files, with names and places in the test inputs replaced by neutral ones.
 
@@ -105,7 +112,7 @@ You get the artifact, ready to copy, plus at most three short lines on where it 
 
 **The Interview Engine.** Builds from scratch get an interview with hard gates: two to three questions per round, five coverage categories plus a wildcard slot for important unknowns outside them, a readiness indicator (🔴/🟡/🟢) on every message, and a required coverage ledger before it can call itself ready. The ledger opens with an objective line that can't be dropped. Categories you already answered are skipped, and a fully specified request gets zero questions. `Go` skips it entirely and flags assumptions at the top of the build.
 
-**Artifact classes.** One-shot trigger prompts (with or without an embedded interview scaffold), two-component persistent assistants (consultative or direct-execution), skills with triggering-tested frontmatter, pipeline blueprints with interface contracts and an approval gate, Claude Code handoff briefs, Cowork task briefs, research-mode prompts, and reroute verdicts.
+**Artifact classes.** One-shot trigger prompts (with or without an embedded interview scaffold), two-component persistent assistants (consultative or direct-execution), skills with triggering-tested frontmatter, pipeline blueprints with interface contracts and an approval gate, Claude Code handoff briefs, Cowork task briefs, research-mode prompts, tool description sets, subagent files, CLAUDE.md sections, hook specs, MCP server specs, app system prompts, plugins, Tag channel kits, eval packs, and reroute verdicts.
 
 **Diagnostic discipline.** Paste a prompt and say "it keeps doing X." The framework has to find and quote the cause in your prompt before proposing anything, then fix it there. Deleting a bad instruction beats adding a guard clause. A fix that keeps the cause and adds a counterweight counts as a failure, even if it would hide the symptom. That's why prompts maintained with it shrink over time instead of piling up patches.
 

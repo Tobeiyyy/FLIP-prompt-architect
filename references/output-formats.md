@@ -2,7 +2,7 @@
 
 # Output formats
 
-Load before writing the deliverable. Contents: Deployment Header · Mode 1 · Mode 2 · Mode 3 · Mode 4 · Claude Code Handoff Brief · Cowork Task Brief · media-generation payload spec · agentic-consumer payload note · Scenario D1 comparison · Pipeline Blueprint · Research-mode payload note · User-Facing Delivery Block · EDITS & REVISIONS · code-block transport wrapper.
+Load before writing the deliverable. Terminals with their own file: eval pack, CLAUDE.md section, hook spec, MCP server spec, app system prompt (API), plugin, Tag channel kit → terminals-extended.md. Contents: Deployment Header · Mode 1 · Mode 2 · Mode 3 · Mode 4 · Custom subagent · Claude Code Handoff Brief · Cowork Task Brief · media-generation payload spec · agentic-consumer payload note · Scenario D1 comparison · Pipeline Blueprint · Research-mode payload note · User-Facing Delivery Block · EDITS & REVISIONS · code-block transport wrapper.
 
 ### Deployment Header (applies to ALL deliverables — driven by the Phase 0
 verdict and the Environment Capability Table)
@@ -21,7 +21,11 @@ honest default for most Mode 1 tasks. Elaborate only when it matters:
 interview- or judgment-heavy work → frontier tier; long agentic runs → cost
 compounds, plan the tier deliberately; split workflows → frontier tier for
 plan/design/review stages, mid-tier for well-specified execution (the
-orchestrator/subagent split).]
+orchestrator/subagent split); code- or schedule-run deliverables → start at
+the cheapest tier that clears the eval pack's floor, raise effort before
+switching model, one setting changed at a time (Claude Academy, Claude
+Platform 101 › Choosing the right model; tutorial Choosing the right Claude
+model, read 2026-11-23).]
 **Why:** [one sentence anchored to the task payload]
 
 Selection discipline: do NOT upgrade the surface without payload
@@ -317,43 +321,110 @@ destination-split branch fired]
 
 **If generated (chat/Cowork-destined, single file):** deliver the complete
 SKILL.md in one fenced block —
-- YAML frontmatter: name (kebab-case) and description. The description IS
-  the trigger: state what the skill does AND the concrete situations,
-  phrasings, and keywords that should activate it, written from the
-  perspective of a model scanning a conversation. A vague description means
-  a permanently dormant skill.
+- YAML frontmatter: name and description (upload limits below). The
+  description IS the trigger: Claude reads only the name and description of
+  every installed skill and loads the body after one matches, so every rule
+  about when to fire or not fire lives here, phrased for a model scanning a
+  conversation. A vague description means a permanently dormant skill.
 - Body: the procedure itself — steps, conventions, at least one example and
   one counter-example. Self-contained per catalog entry self-containment; may reference files
   bundled inside its own skill folder, nothing outside it.
 
-**Skill standard for every generated SKILL.md** (fable-mythos skill
+**Skill standard for every generated SKILL.md** (Anthropic's skill-authoring
+best practices and Claude Academy's agent-skills course; fable-mythos skill
 standards + Agents-of-AI mode card, both MIT):
 - Step zero, stated in the Reasoning line: the workflow is repeated; a
   one-off task gets an answer, not a skill.
-- Description = the trigger: what it does plus 3–4 phrasings a user would
-  actually type, and the situations it must NOT fire in.
-- Body ≤ 60 lines: a mode card first — **Activate when** / **Deactivate
-  when** / **Completion criteria** / **Allergy** (what it must never do) —
+- Build order: the ≥ 4 eval cases first, then one run of them without the
+  skill (a fresh subagent where one exists) to record what Claude already
+  gets right; the body covers only the gaps that run showed.
+- Name: at most 64 characters, lowercase letters, digits and hyphens only,
+  never containing "claude" or "anthropic"; specific enough not to collide
+  with an installed skill ("frontend-review", not "review").
+- Description: at most 1,024 characters, third person ("Writes…", never
+  "I…" or "You…"), what it does and when to use it in the first sentence
+  (Claude Code's skill listing cuts long descriptions from the end), then
+  3–4 phrasings a user would actually type, then the situations it must NOT
+  fire in.
+- Overlap scan: compare the description with the installed skills visible
+  in the session whose descriptions share its keywords; name each near
+  neighbour in the NOT clause with the phrase that separates them.
+- Body ≤ 60 lines: a mode card first — **Deactivate when** (the skill
+  fired although it should not run: state why in one line and continue the
+  normal work; every condition here also stands in the description's NOT
+  clause) / **Completion criteria** / **Allergy** (what it must never do) —
   then ≤ 7 numbered steps, each falsifiable (a step that cannot fail is not
   a step), the rule precedence in one line (explicit user requests beat
   style rules), ≤ 5 output sections, one example and one counter-example.
+  No "Activate when" or "when to use" section in the body: the body is read
+  only after the skill has fired, so a firing condition there never fires
+  it.
 - Bulk (voice samples, long templates, reference lists) → `examples.md` in
-  the skill folder, loaded on demand; never inline.
-- Ships with ≥ 4 eval cases in the vault's JSONL shape (normal · messy ·
+  the skill folder, linked from the body with the moment to load it; never
+  inline. A bundled file over 100 lines opens with a contents line.
+- Ships with the ≥ 4 eval cases in the vault's JSONL shape (normal · messy ·
   edge · adversarial — the adversarial one asks for something the skill
   should refuse) and one annotated example.
-- Self-check before delivery, seven questions: description triggerable? ·
-  every step falsifiable? · body ≤ 60 lines? · adversarial eval present? ·
-  no expert preamble? · rule precedence stated? · nothing the executor
-  model (Sonnet-class) cannot follow?
+- Self-check before delivery, nine questions: name and description within
+  limits and in third person? · every trigger rule in the description? ·
+  overlap scan done? · every step falsifiable? · body ≤ 60 lines? ·
+  adversarial eval present and the no-skill baseline recorded? · no expert
+  preamble? · rule precedence stated? · nothing the smallest model that will
+  run it (Haiku where the surface offers it, else Sonnet) cannot follow?
 
 **If brief (Code-destined / multi-file / script-bearing):** deliver a skill
 brief — goal, trigger situations, procedure outline, required scripts and
-files, and 2–3 test inputs that SHOULD trigger it plus 1 that should NOT —
-with the usage note: "feed this to superpowers' writing-skills; it drafts,
-installs, and triggering-tests the skill where it runs."
+files (marked run or read: a script Claude runs costs only its output), the
+frontmatter fields beyond name and description the skill must carry
+(`allowed-tools` pre-approves tools for the turn and takes none away — narrow
+`Bash` to a pattern; `model`; `disable-model-invocation: true` for a skill
+that must only run when typed as /name), the name and description limits
+above, the prerequisites it depends on (code execution and file creation
+enabled, the connectors it calls), and 2–3 test inputs that SHOULD trigger
+it plus 1 that should NOT. The brief is written in plain words: this
+skill's own labels (mode card, Allergy, Deployment Test, catalog names)
+never appear in it — state what each one means instead (catalog:
+self-containment). Close with the usage note: "feed this to superpowers' writing-skills; it drafts,
+installs, and triggering-tests the skill where it runs; finish with
+`claude plugin validate` on the skills folder."
 
 Delivery Block as standard, including the Complementary Tooling line.
+
+#### 📝 Output Format for CUSTOM SUBAGENT (Claude Code)
+
+For work Claude Code hands off to run in its own context or with a narrower
+tool set (SKILL.md §Phase 0, Claude Code routes). Deliver the complete agent
+file in one fenced block, to be saved as `.claude/agents/<name>.md` (one
+repo) or `~/.claude/agents/<name>.md` (every repo):
+- Frontmatter: `name` (same limits as a skill name); `description` on one
+  line, in third person, stating the work to hand it, when (add
+  "proactively" when it should take the work without being asked, plus one
+  example situation), and what the delegating message must contain ("name
+  the files to review") — the main conversation selects the subagent and
+  writes its brief from this line alone; `tools` by role: a researcher gets
+  Read, Grep, Glob; a reviewer or verifier adds Bash for diffs and tests but
+  never Edit or Write; only a modifier gets Edit and Write; plus `Skill`
+  whenever it must run skills it does not preload; `model` when the work
+  suits another tier than the session (`inherit` otherwise); `skills`
+  listing every skill it must apply — a fresh subagent never sees the
+  skills loaded in the main conversation, and a listed skill loads in full
+  at its start.
+- Body: the subagent's system prompt, built to craft-rules.md like any
+  system prompt — its one assignment and a return template of named
+  sections; every section filled is its stop condition. The last section is
+  always "Obstacles": setup problems, workarounds and flags it used, so the
+  main conversation does not rediscover them. No expert persona: the
+  assignment and the template carry the behaviour. A test-running or review
+  subagent returns the failing names, messages and evidence, never a bare
+  "failed".
+- Install line: save the file (or ask Claude Code to write it); when
+  `.claude/agents/` did not exist at session start, restart Claude Code once
+  so it loads; run it directly with `@agent-<name>`.
+- Deployment Test: one request that should be handed to it and one that
+  should stay in the main conversation.
+
+Source: Claude Academy, Introduction to subagents (all lessons), read
+2026-11-23.
 
 #### 📝 Output Format for CLAUDE CODE HANDOFF BRIEF
 
@@ -386,7 +457,10 @@ sole job is to make that interview rich. One fenced block containing:
   commit in your first message" when the brief cannot know it) · allowed
   files or directories · forbidden surfaces (files, services, data the
   build never touches) · acceptance evidence (the command or observable
-  that proves done; never "works") · rollback condition (the state that
+  that proves done; never "works" — one command that exits non-zero on
+  failure, plus what healthy output looks like; for UI work a screenshot
+  compared with the mock; when the repo has no such command, building it is
+  the brief's first task) · rollback condition (the state that
   means revert, and to what) · midpoint re-read (at the plan's midpoint,
   re-read this brief and report changed files, evidence, blockers, the
   smallest next diff). A brief missing any of these fields is not
@@ -433,8 +507,21 @@ sole job is to make that interview rich. One fenced block containing:
   downstream and the brief cannot see whether it will spawn agents: one
   chief agent dispatches bounded specialists, each with one assignment, an
   allowed write surface, the evidence it must return and a stop condition;
-  no supervisor chains; two agents never write the same file. (Shape after
-  Agents-of-AI single-dispatch-operator, MIT.)
+  no supervisor chains; two agents never write the same file. Parallel
+  sessions split by file ownership, each in its own worktree (`claude
+  --worktree <name>`, ignored env files listed in `.worktreeinclude`),
+  2–3 at a time; tasks that share files run one after another. Review and
+  verification run in a fresh subagent or session that never saw the build.
+  Delegate a piece only when its intermediate work does not matter to the
+  main thread. (Shape after Agents-of-AI single-dispatch-operator, MIT;
+  worktree and delegation lines: Claude Academy, Introduction to subagents
+  and AI-native SDLC playbook › Parallel sessions and subagents, read
+  2026-11-23.)
+- **Bug-fix variant** (a brief whose goal is fixing a defect): reproduce
+  the bug as a failing test first, verify it fails for the stated reason,
+  commit it, then fix without editing that test (existing tests join the
+  forbidden surfaces; a hook can block test edits during the fix). Source:
+  Claude Academy, AI-native SDLC playbook › Give Claude a feedback loop.
 - **Unattended-run line** (only when all three hold: the build spans many
   sessions, nobody watches each round, and "done" is verifiable by tests,
   gates or metrics): "After brainstorming and the plan, hand execution to
@@ -446,7 +533,19 @@ sole job is to make that interview rich. One fenced block containing:
   not installed → run this as a plain session and tell the user." A
   watched session or a one-file change never gets this line; a build whose
   "done" must be judged by a human each time gets a plain task instead,
-  stated in one sentence.
+  stated in one sentence. Any unattended run also states its permission
+  posture: it never relies on a prompt nobody will answer (a pipeline runs
+  with `--permission-mode dontAsk` and an explicit tool allow-list, or
+  auto mode paired with a Stop hook that runs the tests — the auto
+  classifier judges intent, not correctness); its Done-when is provable
+  from the transcript alone (test counts, exit codes), because `/goal`'s
+  evaluator reads only the transcript; and a post-run line names who reads
+  the diff and what counts as out of plan. Runner ladder for repeated work:
+  scheduled task → headless `claude -p` (JSON output with a schema where
+  code reads it) → CI with the GitHub Action → the Agent SDK inside a
+  product. Source: Claude Academy, Claude Code in action › Permission
+  modes, Routines and headless, Steering long sessions, Trust it, read
+  2026-11-23.
 
 **Publish intent (ask once, at brief time):** Before generating any Code
 Handoff Brief, ask one question: "Should this project eventually get a
@@ -524,7 +623,18 @@ brief's job is goal clarity and boundaries, same philosophy as the Code
 Handoff Brief. A run that mutates many files or items (a PC cleanup, a bulk
 rename, an inbox sweep) also carries the Code brief's execution rules 1, 2,
 4, 7 and 8 verbatim: the bulk-work rule is the one an agent under volume
-pressure drops first.
+pressure drops first. Every Cowork brief also names: the deliverable's
+length and the inputs' date range or channels; one dedicated working
+folder (never Documents, Downloads or Desktop) and a test on copies before
+originals; every ambiguous verb spelled out ("cut" = move to X, "update" =
+change field Y only); the limits ("draft only", at most N files); for a
+scheduled run, whether it reads local files (then the desktop app must be
+open) or connectors only (runs remotely), a first run by hand before it
+becomes recurring, drafts instead of sends until trusted, and the
+quiet-day rule (nothing to report → one line, no artifact). Work that
+must leave an audit trail does not go to Cowork. Source: Claude Academy,
+Introduction to Claude Cowork › The task loop, Scheduled tasks, Working
+safely, read 2026-11-23.
 
 Delivery Block as standard.
 
@@ -536,23 +646,40 @@ effective tools for agents" (Sep 2025, read 2026-10-27). One fenced block
 per tool, plus one for the server instructions when the server has them:
 - **Name:** namespaced by service and resource where the server has
   several (`board_list_tasks`, not `list`).
-- **Description:** what the tool does in one sentence, then when to use it
-  — and when to use its neighbour instead, for every pair a model could
-  confuse — written like onboarding a new teammate: the domain terms
+- **Description:** 3–4 sentences at least: what the tool does, when to use
+  it — and when to use its neighbour instead, for every pair a model could
+  confuse — what it does NOT return and which tool does, and whether it
+  only reads or changes something (a changing tool also states what must
+  run before it). Written like onboarding a new teammate: the domain terms
   defined, nothing assumed.
 - **Parameters:** unambiguous names (`project_id`, not `id`; `user_id`, not
   `user`), each with type, unit or format, allowed values, default, and
-  where the value comes from ("from list_projects").
+  where the value comes from ("from list_projects"); a value the model
+  tends to pass in the wrong shape gets 2–3 `input_examples` that match the
+  schema, and the description tells it to normalise partial values. Bounds
+  the schema cannot carry go into the description.
 - **Returns:** the fields that come back and which ones matter; a
   `concise` / `detailed` switch where the full payload is large; pagination
-  or a result cap with its default.
-- **Errors:** each error states what went wrong and what to do next ("project
-  4 not found — call list_projects for valid ids"), never a bare code.
+  or a result cap with its default; an exact result schema when code, not
+  the model, reads the result.
+- **Errors:** each error returns as an error result (`is_error`) that states
+  what went wrong and what to do next ("project 4 not found — call
+  list_projects for valid ids"), never a bare code.
 - **Fewer, broader tools:** a multi-step operation the model would always
-  chain becomes one tool; propose the merge when the supplied set has such a
-  chain.
-Close with 3 realistic multi-step test tasks the user can run against the
-server, each naming the tools a correct run calls.
+  chain becomes one tool, and several thin read tools of the same shape
+  become one tool with a selector parameter (`fields`); tools that do
+  different jobs stay separate. Propose the merge when the supplied set has
+  such a chain or family.
+- **Consumer side:** the client enables only the tools the task uses (an
+  allow-list), which keeps a server read-only where it should be and cuts
+  definition tokens.
+Close with an eval seed instead of loose test tasks: 10–30 realistic
+questions, each with the tool calls a correct run makes, and the repair
+table — wrong or extra tool → fix the description or merge; wrong argument
+shape → fix the schema or add `input_examples`; change one part per run.
+A full server design (resources, prompts, transport) is the MCP server spec
+in terminals-extended.md. Source for the additions: Claude Academy, Tool use
+with the Messages API and Claude Platform 101 › MCP, read 2026-11-23.
 
 #### 📝 Payload Spec: MEDIA-GENERATION PROMPTS (Mode 1 subtype)
 
@@ -578,8 +705,12 @@ Prompts whose consumer executes commands or edits files (Cursor, Claude Code
 one-shots, IDE agents, any tool with system access) must additionally carry:
 an explicit SCOPE LOCK (files/areas to create, modify, and NOT touch), STOP
 CONDITIONS ("stop and ask before: [destructive/expansive actions]"), and
-binary ACCEPTANCE CRITERIA. Constraints alone are not a scope lock — an
-agentic consumer needs boundaries stated as boundaries.
+binary ACCEPTANCE CRITERIA, and an OBSERVATION STEP: how the agent sees
+that each action worked (read the file back after writing, a screenshot
+after a click, the command's exit code) — an agent acts blind otherwise
+(Claude Academy, Building with the Claude API › Environment inspection).
+Constraints alone are not a scope lock — an agentic consumer needs
+boundaries stated as boundaries.
 
 **Goal block (agentic and scheduled consumers — Cowork briefs, Routines,
 scheduled tasks, one-shot agent prompts):** the prompt's head is six
@@ -591,7 +722,11 @@ decision poisons every later step · `Plan:` 3–5 steps, the agent fills in
 the rest · `Done when:` a condition a third party could verify · `Guardrails:`
 what must not happen without a human (rename, delete, send, post, pay,
 submit → dry-run list and stop). The same `Done when` line is repeated in
-the Delivery Block next to the Deployment Test.
+the Delivery Block next to the Deployment Test. A recurring run adds
+`Cadence:` (day, time, output format) and `Quiet day:` (what it does when
+there is nothing to report — usually one line or nothing, never an empty
+artifact) (Claude Academy, Introduction to Claude Tag › Put recurring work
+on a schedule).
 
 #### 📝 Output Format for SCENARIO D1 (Comparison Only)
 
@@ -669,12 +804,26 @@ Deploy in: [Capability Table row]
 - Consumes: [upstream output or "user input"]
 - Produces: [output that downstream consumes or "final deliverable"]
 
+Pattern line under the Station Map, one of: chain (fixed steps, each
+output feeds the next; a revise station fixes constraints a long prompt
+breaks) · parallel + aggregate (independent sub-prompts, one merge
+station) · router (one classifier station dispatches to N templates) ·
+evaluator-optimizer (a producer and a grader loop until the grader passes
+it or a stated round cap ends the loop). A workflow is the default
+whenever the steps can be listed; an agent station only where they
+cannot, the work justifies the cost, and a wrong step can be caught or
+undone. Output outside the allowed values goes to a human, not the next
+station. Source: Claude Academy, Building with the Claude API › Agents
+and workflows; tutorial One request, a workflow, or an agent; read
+2026-11-23.
+
 🔗 Interface Contracts
 
 For each handoff, a fenced block specifying the exact format crossing the
 boundary — field names, structure, scales — and its first line naming the
-transport: `transport: paste | store <name> → <record> | automatic`. This
-block is copied into both adjacent stations at build time.
+transport: `transport: paste | store <name> → <record> | automatic`, and
+its second line the gate: `gate: none | code test | reviewing agent |
+human`. This block is copied into both adjacent stations at build time.
 
 📦 Payload Ownership
 

@@ -4,6 +4,8 @@
 
 Load when a mode call is close or the expected depth of a deliverable needs calibrating. The regression set that used to close this file is now `evals/prompt-architect.jsonl` in the vault (one case per former golden input, same numbering).
 
+Contents: Mode indicators (Mode 1 · Mode 2 · Mode 3 · Mode 4) · Worked Examples: Mode 1 standalone trigger prompt · Mode 2 consultative assistant · Mode 3 direct-execution assistant · Pipeline Decomposition (boundary calibration). The `##` headings inside each example belong to the generated prompt, not to this file.
+
 ## Mode indicators
 
 #### MODE 1 INDICATORS (Standalone Trigger Prompt):

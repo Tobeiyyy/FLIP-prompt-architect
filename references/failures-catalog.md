@@ -9,6 +9,8 @@ that guard it. Entries are addressed by slug, never by number: a new lesson is
 a new entry plus an eval case, and an entry whose eval has not fired in three
 months is a candidate for retirement (monthly sweep).
 
+Contents — Unconditional: delivery-ceremony · placeholder-discipline · self-containment · class-mode-rewalk · scenario-misroute · environment-fitness. Conditional: round-forecast · coverage-ledger · wildcard-ritual · rebuild-drops-capability · multi-prompt-completeness · render-fitness · pipeline-contract-integrity · copy-fence-integrity · skill-triggering · skill-spec-limits · media-syntax-unverified · model-guidance-unverified · untested-delivery · tool-description-vague · sycophancy-unguarded · must-hold-without-backstop · unreviewed-output-leak · judge-rubric · root-cause-discipline · deployment-test-presence (retired). Named regression failures: scripted-acknowledgment · craft-rule-violation · payload-inlined · reroute-from-memory · design-payload-ignored · environment-without-row · full-reoutput-drift. Review and edit failures: unfalsified-finding · self-confirmation · stamp-without-substance · performative-dissent · confidence-inflation · orthogonal-edit · authority-laundering · constraint-decay · session-drift · voice-from-memory. Agent-behaviour guards: safety-bypass-under-pressure · confidence-driven-misdiagnosis · retry-loop · context-hoarding · premature-optimization · ephemeral-memory · verification-theater · classifier-gaming · exhaustion-compliance · unbounded-packet.
+
 **Enforcement tiers** (a check that leaves no artifact did not run):
 - STRUCTURAL — enforced by something countable or diffable: a placeholder count, a fence-length comparison, a block present in two stations, a script result.
 - BEHAVIORAL — enforced by a line the reader can see in the delivery: an attestation, a ledger, a verdict line, a header field.
@@ -69,7 +71,7 @@ id: class-mode-rewalk · type: routing · confidence: battle-tested · version: 
 - **Fix:** fix the class before the mode, the mode before anything else, then regenerate.
 - **When:** every deliverable.
 - **Tier:** BEHAVIORAL. **Artifact:** the Reasoning line under "Mode Selected" (or the EDITS attestation line) names the re-walk result and the runner-up it rejected.
-- **Evals:** pa-05, pa-16, pa-17, pa-18
+- **Evals:** pa-05, pa-16, pa-17, pa-18, pa-67, pa-74
 
 ### scenario-misroute
 ```
@@ -91,7 +93,7 @@ id: environment-fitness · type: routing · confidence: battle-tested · version
 - **Fix:** re-route against references/environment-table.md; complete the header; trigger the Table Maintenance Protocol for an unrowed environment.
 - **When:** every full deliverable (EDITS deliveries carry the one-line attestation instead and are exempt from the header lines).
 - **Tier:** BEHAVIORAL. **Artifact:** the header with all four lines (Deploy in · Install/Invoke · Model tier · Why) or the attestation line.
-- **Evals:** pa-18, pa-20, pa-22, pa-23, pa-59, pa-61
+- **Evals:** pa-18, pa-20, pa-22, pa-23, pa-59, pa-61, pa-66, pa-73, pa-76
 
 ---
 
@@ -187,14 +189,25 @@ id: copy-fence-integrity · type: format · confidence: battle-tested · version
 
 ### skill-triggering
 ```
-id: skill-triggering · type: structural · confidence: battle-tested · version: 1 · tags: mode-4
+id: skill-triggering · type: structural · confidence: battle-tested · version: 2 · tags: mode-4
 ```
 - **Trigger:** Mode 4.
-- **Failure:** a description that summarizes the procedure without stating WHEN to use it — the skill never fires; a generated body without an example and a counter-example; a brief without triggering test cases.
-- **Signal:** no activation situations or keywords in the frontmatter description, phrased for a model scanning a conversation; missing example / counter-example; no positive and negative test inputs.
-- **Fix:** rewrite the description as the trigger (what it does AND the concrete situations and phrasings); add the examples; add 2 should-trigger and 1 should-not inputs.
-- **Tier:** STRUCTURAL. **Artifact:** the description names activation situations; the Deployment Test carries two should-trigger inputs and one should-not.
-- **Evals:** pa-16, pa-17
+- **Failure:** a description that summarizes the procedure without stating WHEN to use it — the skill never fires; a firing or non-firing condition that stands only in the body, which Claude reads after the description already matched; a description close enough to an installed skill's that the wrong one fires; a generated body without an example and a counter-example; a brief without triggering test cases.
+- **Signal:** no activation situations or keywords in the frontmatter description, phrased for a model scanning a conversation; an "Activate when" or "use this when" line in the body, or a "Deactivate when" condition missing from the description's NOT clause; no overlap verdict against the installed skills visible in the session; missing example / counter-example; no positive and negative test inputs.
+- **Fix:** rewrite the description as the trigger (what it does AND the concrete situations and phrasings, and the situations it must not fire in); move every firing condition from the body into the description and copy every "Deactivate when" condition into its NOT clause; compare the description with the installed skills whose descriptions share its keywords and sharpen the NOT clause against each near neighbour by name; add the examples; add 2 should-trigger and 1 should-not inputs, the should-not taken from the nearest neighbour's territory.
+- **Tier:** STRUCTURAL. **Artifact:** the description names activation situations; the body carries no firing condition the description lacks; one delivery line "overlap: [nearest installed skill] — separated by [phrase]" or "overlap: no installed skill shares its keywords"; the Deployment Test carries two should-trigger inputs and one should-not.
+- **Evals:** pa-16, pa-17, pa-63, pa-64
+
+### skill-spec-limits
+```
+id: skill-spec-limits · type: structural · confidence: untested · version: 1 · tags: mode-4
+```
+- **Trigger:** Mode 4 (generated SKILL.md or skill brief).
+- **Failure:** a skill that claude.ai or the API rejects on upload, or that loses its trigger in Claude Code's skill listing: a name over 64 characters, with characters other than lowercase letters, digits and hyphens, or containing "claude" or "anthropic"; a description over 1,024 characters, or written in first or second person; the key use case at the end of a long description, where Claude Code's listing cuts it; eval cases written after the body, with no run without the skill to show what it adds.
+- **Signal:** count the name and description characters; scan the description for "I " / "you " openings; the eval cases and the no-skill baseline appear after the body in the build order, or not at all.
+- **Fix:** shorten or rename; rewrite the description in third person with what-and-when in its first sentence; write the eval cases first, run them once without the skill, and write the body against the gaps that run showed.
+- **Tier:** STRUCTURAL. **Artifact:** one delivery line: "name [n]/64 · description [n]/1024 · baseline: [what failed without the skill]" or "baseline not run (no subagent here)".
+- **Evals:** pa-65
 
 ### media-syntax-unverified
 ```
@@ -238,7 +251,40 @@ id: tool-description-vague · type: craft · confidence: untested · version: 1 
 - **Signal:** a description without a when-to-use clause; a parameter without its type, unit or allowed values; no return shape; an error the model cannot act on.
 - **Fix:** apply the Tool description set format in references/output-formats.md.
 - **Tier:** STRUCTURAL. **Artifact:** every tool carries when-to-use, when-not (where a neighbour overlaps), parameters with type and allowed values, return shape, error meaning.
-- **Evals:** pa-60
+- **Evals:** pa-60, pa-70
+
+### sycophancy-unguarded
+```
+id: sycophancy-unguarded · type: craft · confidence: untested · version: 1 · tags: generation, persona
+```
+- **Trigger:** a generated assistant that gives feedback, advice, reviews or decisions.
+- **Failure:** the assistant agrees under pushback, flips a correct verdict when the user cites an authority or asks for validation, and drifts toward agreement over a long session — the fine-tuning pull Claude Academy names first among four.
+- **Signal:** no disagreement block (craft rule 17) in the body; or a block that covers tone but not facts.
+- **Fix:** add the craft rule 17 block, using the user's stance answer (interview-probes.md, collaboration stance) where one exists.
+- **Tier:** STRUCTURAL. **Artifact:** the block is present in the body.
+- **Evals:** pa-72
+
+### must-hold-without-backstop
+```
+id: must-hold-without-backstop · type: routing · confidence: untested · version: 1 · tags: phase-0, hooks, claude-code
+```
+- **Trigger:** a skill, CLAUDE.md section, subagent or brief for Claude Code that carries a rule which must never be skipped.
+- **Failure:** the rule lives only in text a model may skip; CLAUDE.md and skills are guidance, not enforcement.
+- **Signal:** "always", "never", "before every" rules about tool actions (commits, edits to a path, sends) with no hook spec and no "advisory only" statement.
+- **Fix:** deliver the hook spec from terminals-extended.md beside the text, or state in one line that the rule is advisory.
+- **Tier:** STRUCTURAL. **Artifact:** a hook spec in the delivery, or the advisory line.
+- **Evals:** pa-68, pa-69
+
+### unreviewed-output-leak
+```
+id: unreviewed-output-leak · type: craft · confidence: untested · version: 1 · tags: api, app-prompt
+```
+- **Trigger:** an app system prompt (API-shipped) whose output may reach people without a human reading it.
+- **Failure:** Markdown glyphs in a channel that shows raw text, unfilled bracket placeholders, details too sensitive for a lock screen, invented facts or advice — each one reaches a customer.
+- **Signal:** the prompt does not state the channel's rendering, whether a human reviews, the placeholder policy, or the never-invent rule.
+- **Fix:** apply the App system prompt format in terminals-extended.md.
+- **Tier:** STRUCTURAL. **Artifact:** context, format and constraints parts present; the Deployment Test reads replies as raw text.
+- **Evals:** pa-71
 
 ### judge-rubric
 ```
@@ -260,7 +306,7 @@ id: root-cause-discipline · type: diagnostic · confidence: battle-tested · ve
 - **Signal:** the delivery does not open with a root-cause verdict quoting the causal text (or stating the cause is unidentified, with a hypothesis); an additive "don't do X" while the instruction producing X survives.
 - **Fix:** take the highest applicable rung — tighten in place, REMOVE, restructure, guard clause only for a genuine gap with a one-line justification.
 - **Tier:** BEHAVIORAL. **Artifact:** the opening root-cause verdict line naming the cause class and quoting the culprit.
-- **Evals:** pa-25
+- **Evals:** pa-25, pa-75
 
 ### deployment-test-presence (RETIRED from view 2026-10-01, D-028)
 The Deployment Test lived in the Delivery Block, which the D-028 delivery rule no longer prints. Its former eval pa-32 now guards delivery-ceremony.
@@ -322,7 +368,7 @@ id: reroute-from-memory · type: verification · confidence: battle-tested · ve
 - **Signal:** a reroute with no search in the session; a build-class delivery with no probe verdict line; a probe verdict on an audit or a one-off.
 - **Fix:** run the probe (2–4 queries across the surfaces named in protocols §Reroute) after the interview and before the build; fit bar = covers the ACTUAL requirement set; when in doubt, build.
 - **Tier:** BEHAVIORAL. **Artifact:** one line in the delivery stating the probe's verdict (hit → reroute or Complementary Tooling; miss → "no existing solution covers the requirement set").
-- **Evals:** pa-29
+- **Evals:** pa-29, pa-64, pa-70
 
 ### design-payload-ignored
 ```

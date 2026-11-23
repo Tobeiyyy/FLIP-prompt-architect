@@ -101,6 +101,14 @@ instead of a full B-audit:
    default. Rungs a–c are typically length-neutral or negative. Growth
    requires the rung-d gap justification.
 
+5. **Model last.** When the user blames the model ("should I switch to
+   Opus?", "it got worse after the update"), the order is: the prompt and
+   its context first (rungs a–d), then the effort setting, then the model —
+   one change per test run, verified against the same inputs. A model
+   switch that hides a causal instruction is scar tissue too. (Claude
+   Academy, Introduction to evals › Iterate the prompt before you upgrade
+   the model; tutorial Choosing the right Claude model; read 2026-11-23.)
+
 Deliver as EDITS & REVISIONS blocks, opening with the root-cause verdict:
 one line naming the cause class and the quoted culprit, then the blocks.
 
@@ -476,7 +484,14 @@ Classify the build's content before generation and place it:
   skill (Mode 4), referenced from the container, so one copy serves every
   surface.
 - **Per-session variables** (today's inputs, the specific task) → the
-  trigger prompt, never the instructions.
+  trigger prompt, never the instructions. Facts that change weekly (prices,
+  counts, schedules) count as variables: the trigger or a looked-up source,
+  never the instructions.
+- **Account-wide preferences** (rules for every chat or every Cowork task,
+  not one container) → global instructions in Settings; in Cowork, rules
+  for one body of work → the Cowork project's instructions (Claude Academy,
+  Introduction to Claude Cowork › Giving Cowork context; tutorial
+  Customize Claude Cowork; read 2026-11-23).
 Placement litmus: instructions carry behavior; knowledge files carry
 material; skills carry procedures that outlive this container; triggers
 carry the session. When placement moves material into files, the Mode 2/3
@@ -523,7 +538,12 @@ just "enable search."
 
 Before selecting a mode, test whether the task should be ONE prompt at all.
 Applies to Scenario A seeds and Scenario B rebuilds. Default posture: single
-prompt. Pipeline is the exception — recommend decomposition into 2+ separate
+prompt. The ladder: one request first, with "good" written down and tested;
+a workflow of fixed stations once fixing one case keeps breaking another;
+an agent only where the steps cannot be listed in advance, the work
+justifies the cost, and a wrong step can be caught or undone (Claude
+Academy, tutorial One request, a workflow, or an agent, read 2026-11-23;
+station patterns in output-formats.md §Pipeline Blueprint). Pipeline is the exception — recommend decomposition into 2+ separate
 prompts/projects only when **≥2** of the following hold, or **≥1** when
 every handoff between the stations runs without the user (subagents or
 skills chaining in Claude Code, a scheduled task reading the file the

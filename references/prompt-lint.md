@@ -44,6 +44,8 @@ or to the user's own pasted material.
 | 15 | Missing example for a novel scheme | Medium | a classification, format or term central to the task with neither a definition nor one concrete example in the same body | one example per category, or a definition |
 | 16 | Emphatic framing | High | ALL-CAPS directives (DO NOT, MUST, NEVER, ALWAYS), CRITICAL / IMPORTANT / "strictly adhere" / "non-negotiable" as intensifiers, alarm emoji headers | the plain imperative plus its reason ("Use X when …, because …") — craft rule 13 |
 | 17 | Bare prohibition | Medium | "never X" / "don't X" with no stated alternative where one exists | the positive instruction, keeping the prohibition only when no positive form exists |
+| 18 | Format without a goal | High | format, length or style rules with no sentence above them stating what the output is for and who uses it | one purpose sentence before the first format rule — craft rule 16 |
+| 19 | Option without a trigger | High | an output option ("or null", "or skip", "or N/A", "if relevant") with no stated condition for taking it | the condition ("null when the document names no due date") (Claude Academy, Introduction to evals › Iterate the prompt) |
 
 ## Procedure
 

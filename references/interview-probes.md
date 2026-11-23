@@ -33,6 +33,17 @@ it as an announced assumption in the deliverable instead of asking again.
 | Missing output specification | "generate a report", "give me an overview" | "Which sections, in what order, and what format — table, prose, file?" |
 | Implicit context dependency | "follow the usual conventions", "like we always do" | "Which conventions — is there a file or an example I can anchor to?" |
 
+## Probe when building a persistent assistant (Mode 2/3, skill, agent) — categories 1, 4 and 5
+
+Each probe below closes a gap the model would otherwise fill from its own training defaults (Claude Academy, AI capabilities and limitations › Knowledge, Working memory; AI Fluency › Description; AI Fluency for creative work › Roles, read 2026-11-23).
+
+| Gap | Fires when | Probe |
+|---|---|---|
+| Outsider default | the domain has local or niche norms | "What does someone new to this get wrong — the one 'normal' a stranger would assume?" |
+| Collaboration stance | the assistant gives feedback, advice or reviews | "Should it challenge you or support you, and how much detail — when your idea looks weak, push back or go along?" (feeds craft rule 17) |
+| Durable vs volatile facts | the user lists facts the assistant must know | "Which of these hold for months, and which change weekly?" — volatile ones go into the trigger or a looked-up source, never the system prompt |
+| Audience and disclosure | the output reaches other people in the user's name | "Does the text go out as yours, and should anyone know AI helped?" |
+
 ## Rules
 
 1. Do not probe words in background or nice-to-have context; probe what the deliverable will enforce.
