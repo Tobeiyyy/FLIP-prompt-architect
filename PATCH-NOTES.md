@@ -8,7 +8,7 @@ To update, pull the repo and install again (see [Install](README.md#install)).
 
 - **Pipelines:** a station may simply follow the previous one without taking anything from it. Before, the skill did not treat such a flow as a pipeline.
 - **Interview:** before it builds, it lists the points this kind of build depends on, each with your answer. A point nobody answered is asked instead of assumed. In tests, a "never touch this folder" rule now gets the question whether Claude also runs unattended.
-- **Clickable questions:** where the session offers them (Claude Code and the desktop app), questions with a fixed set of answers come as choices to click, recommended one first. Open questions stay plain text. New, and not yet confirmed in live use.
+- **Clickable questions:** where the session offers them, questions with a fixed set of answers come as choices to click, recommended one first. Open questions stay plain text. Confirmed in Claude Code and in chat in the desktop app.
 - **Audits:** if a pasted prompt does not show what it is for, it asks up to three short questions first instead of guessing the purpose. `Go` skips them.
 - **Skills it writes for you:** the hard 60-line limit is gone. Short stays the aim, and a longer skill says what needs the room.
 - **It loads for more requests:** "what can this skill do", and designs for MCP servers.
