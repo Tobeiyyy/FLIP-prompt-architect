@@ -41,6 +41,8 @@ Any artifact can carry the interview. It goes in where the person using the resu
 
 Each route with a real example from the test set: [How it works](docs/how-it-works.md).
 
+What changed lately, in plain words: [Patch notes](PATCH-NOTES.md).
+
 ## This repo is a mirror
 
 The canonical copy lives in the author's private vault as a skill folder: `SKILL.md` (always loaded: routing, gates, the catalog pass) plus `references/` (the Interview Engine spec, interview probes, protocols, environment table, craft rules, output formats, prompt lint, the failures catalog, worked examples, the extended terminals), loaded on demand. After every framework edit those files are copied here unchanged, and nobody edits this repo directly. Until 2026-09-19 it was one 2,670-line `SKILL.md`; that version is in this repo's history up to commit 0fcfdcf.
@@ -110,11 +112,13 @@ You get the artifact, ready to copy, plus at most three short lines on where it 
 
 **Routing.** Each input is classified before anything is generated: seed idea, existing prompt (audit, targeted edit, port, failure report, or verification of applied edits), meta-question, or multi-prompt operation (compare, fuse, pipeline audit). The framework treats misrouting as the most common upstream failure and checks for it explicitly.
 
-**The Interview Engine.** Builds from scratch get an interview with hard gates: two to three questions per round, five coverage categories plus a wildcard slot for important unknowns outside them, a readiness indicator (🔴/🟡/🟢) on every message, and a required coverage ledger before it can call itself ready. The ledger opens with an objective line that can't be dropped. Categories you already answered are skipped, and a fully specified request gets zero questions. `Go` skips it entirely and flags assumptions at the top of the build.
+**The Interview Engine.** Builds from scratch get an interview with hard gates: two to three questions per round, five coverage categories plus a wildcard slot for important unknowns outside them, a readiness indicator (🔴/🟡/🟢) on every message, and a required coverage ledger before it can call itself ready. The ledger opens with an objective line that can't be dropped. Categories you already answered are skipped, and a fully specified request gets zero questions. `Go` skips it entirely and flags assumptions at the top of the build. A type you name ("make me a skill") is tested, not taken on trust: if a rule that must never be skipped would work better as a hook, the interview says so, gives the reason and lets you choose. Builds that are reused, shared or run unattended stay in the interview while a one-line answer could still change what gets built. Where the session offers clickable questions (Claude Code and the desktop app), questions with a fixed set of answers come as choices, with the recommended one first; open questions stay plain text.
 
-**Artifact classes.** One-shot trigger prompts (with or without an embedded interview scaffold), two-component persistent assistants (consultative or direct-execution), skills with triggering-tested frontmatter, pipeline blueprints with interface contracts and an approval gate, Claude Code handoff briefs, Cowork task briefs, research-mode prompts, tool description sets, subagent files, CLAUDE.md sections, hook specs, MCP server specs, app system prompts, plugins, Tag channel kits, eval packs, and reroute verdicts.
+**Artifact classes.** One-shot trigger prompts (with or without an embedded interview scaffold), two-component persistent assistants (consultative or direct-execution), skills with triggering-tested frontmatter, pipeline blueprints with interface contracts and an approval gate (a station may also just follow the previous one without taking anything from it), Claude Code handoff briefs, Cowork task briefs, research-mode prompts, tool description sets, subagent files, CLAUDE.md sections, hook specs, MCP server specs, app system prompts, plugins, Tag channel kits, eval packs, and reroute verdicts.
 
 **Diagnostic discipline.** Paste a prompt and say "it keeps doing X." The framework has to find and quote the cause in your prompt before proposing anything, then fix it there. Deleting a bad instruction beats adding a guard clause. A fix that keeps the cause and adds a counterweight counts as a failure, even if it would hide the symptom. That's why prompts maintained with it shrink over time instead of piling up patches.
+
+**Test sets.** After it builds, audits or compares anything you will keep using, it offers a test set in one line: a handful of real inputs with the results they should give. Say yes and you get the cases, the graders and a run recipe, so a later change can be shown to be better or worse instead of guessed. Audits work the same way: real outputs come before opinions about the text, a pasted prompt that does not show what it is for gets up to three short questions before anything is changed, and a prompt that works is never marked down for not looking like this framework's own output.
 
 **Architectural pushback.** Ask it to merge two unrelated prompts and it refuses and offers alternatives. Ask for three separate projects sharing the same files and it recommends one container with three triggers. Ask for "a prompt" to build software and it hands you a coding-agent brief. The task decides the terminal, not your wording.
 
@@ -183,7 +187,7 @@ It can't verify what it can't see. Skill triggering, connector availability and 
 
 The framework is meant to be edited. The regression set locks the expected routing, the Interview Engine's version stamp shows when downstream copies need re-syncing, and the failure-report protocol applies to the framework itself (its own strip-note ceremony was deleted mid-testing after it failed the deletion test). If you change something, run the cases in `evals/`.
 
-All edits happen in the canonical folder in the vault. To update the repo, copy the new `SKILL.md` and `references/` into the root and the eval set (cleaned as above) into `evals/`, then push. The commit message names the vault commit.
+All edits happen in the canonical folder in the vault. To update the repo, copy the new `SKILL.md` and `references/` into the root and the eval set (cleaned as above) into `evals/`, add an entry to `PATCH-NOTES.md`, then push. The commit message names the vault commit.
 
 ## Feedback
 

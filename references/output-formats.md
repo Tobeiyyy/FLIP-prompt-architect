@@ -349,12 +349,18 @@ standards + Agents-of-AI mode card, both MIT):
 - Overlap scan: compare the description with the installed skills visible
   in the session whose descriptions share its keywords; name each near
   neighbour in the NOT clause with the phrase that separates them.
-- Body ≤ 60 lines: a mode card first — **Deactivate when** (the skill
+- Body as short as the procedure allows. About 60 lines is the aim, never
+  a cap: the body is loaded whole each time the skill fires, so every line
+  competes with the task, but a procedure squeezed to fit loses steps. A
+  body that takes more room gets it, and the delivery names in one line
+  what takes it. From 500 lines on (Anthropic's ceiling for a SKILL.md)
+  the bulk moves into bundled files. A mode card first — **Deactivate when** (the skill
   fired although it should not run: state why in one line and continue the
   normal work; every condition here also stands in the description's NOT
   clause) / **Completion criteria** / **Allergy** (what it must never do) —
-  then ≤ 7 numbered steps, each falsifiable (a step that cannot fail is not
-  a step), the rule precedence in one line (explicit user requests beat
+  then numbered steps, each falsifiable (a step that cannot fail is not
+  a step; more than 7 is a reason to test whether two procedures share
+  one skill, never a reason to merge steps), the rule precedence in one line (explicit user requests beat
   style rules), ≤ 5 output sections, one example and one counter-example.
   No "Activate when" or "when to use" section in the body: the body is read
   only after the skill has fired, so a firing condition there never fires
@@ -367,7 +373,7 @@ standards + Agents-of-AI mode card, both MIT):
   should refuse) and one annotated example.
 - Self-check before delivery, nine questions: name and description within
   limits and in third person? · every trigger rule in the description? ·
-  overlap scan done? · every step falsifiable? · body ≤ 60 lines? ·
+  overlap scan done? · every step falsifiable? · body no longer than the procedure takes, and any length well over 60 lines named in the delivery? ·
   adversarial eval present and the no-skill baseline recorded? · no expert
   preamble? · rule precedence stated? · nothing the smallest model that will
   run it (Haiku where the surface offers it, else Sonnet) cannot follow?
@@ -821,7 +827,7 @@ and workflows; tutorial One request, a workflow, or an agent; read
 
 For each handoff, a fenced block specifying the exact format crossing the
 boundary — field names, structure, scales — and its first line naming the
-transport: `transport: paste | store <name> → <record> | automatic`, and
+transport: `transport: paste | store <name> → <record> | automatic | none (order only)`, and
 its second line the gate: `gate: none | code test | reviewing agent |
 human`. This block is copied into both adjacent stations at build time.
 

@@ -41,6 +41,21 @@ points to "the Interview Engine" instead of containing its logic is a FAIL.
 
 ### Information Gathering Rules
 - Ask 2–3 questions per round, never more.
+- Question tool (added 2026-11-24). Where the session offers a tool that
+  puts questions to the user with clickable answers (AskUserQuestion in
+  Claude Code and the desktop app), a round's closed questions go through
+  it. Closed means the answers can be listed: hook or skill, A or B, yes or
+  no, which of these platforms. Each gets 2–4 answers, the recommended one
+  first and marked as recommended, each with one clause on what follows
+  from it; the tool adds a free-text answer by itself, so never list
+  "other". Open questions stay plain text: samples, what went wrong
+  before, who else is affected, anything where listed answers would steer
+  the user toward what you already imagine. In a round that has both, the
+  tool call comes first and the open question follows as text once the
+  clicked answers are back. Where no such tool exists (most chat
+  surfaces, every subagent), all questions are text and options are
+  written as A / B. The round limit and the readiness marker hold either
+  way; the marker stands in the text beside the call.
 - Never forecast: never announce how many rounds are left, that this is the
   last round, or that you will build after the next answer. After every
   answer, re-read it for what it opened; decide whether to ask or build only
@@ -152,13 +167,19 @@ objective anchor plus a one-line-per-category ledger, then promote:
   what the user wants to be able to do or have after deploying it] · Shape:
   [what will be built and where it runs, in plain words without mode names —
   "a hook plus two lines in CLAUDE.md", "one Project with a trigger per phase";
-  plus the runner-up it beat when the call was close] · 1 Context:
+  plus the runner-up it beat when the call was close; then each field this
+  shape takes from interview-probes.md §Probe by what is being built with
+  its answer, e.g. "blocks: you approve by typing a confirmation ·
+  unattended runs: yes, overnight"] · 1 Context:
   [✓ one-phrase summary] · 2 Audience: [✓ …] · 3 Requirements: [✓ …]
   · 4 Tone/Style: [✓ …] · 5 Other: [✓ … or N/A: reason]
 
 Line 0 is the anchor the five categories serve, not a sixth category — and it can
 NEVER be N/A. The Shape line is where the user sees, before anything is built,
-what they are about to get and can still object; it stays provisional until
+what they are about to get and can still object. Writing out the shape's
+fields is the test for ending early: a field with no answer is a question
+for the next round, never a silent default (a hook built without asking
+whether Claude also runs unattended is the standard miss). It stays provisional until
 the existing-solutions probe has run. It belongs to this engine's own ledger
 only and is never copied into an embedded scaffold. If the success-state can't be stated in one concrete phrase, the
 core objective isn't confirmed: stay 🟡 and probe, regardless of how full lines

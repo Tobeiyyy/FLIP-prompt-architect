@@ -171,9 +171,22 @@ fail" rebuild trigger only when the audit can name the bad output it
 causes in this artifact (catalog: house-form-finding).
 
 0. **Evidence first.** Outputs beat opinions about text. Before judging:
-   use every output, complaint or example the request carries; when it
-   carries none, ask once for a bad output and the input that produced it
-   (one line, never a round of questions; under "Go" skip the ask). With a
+   use every output, complaint or example the request carries. Then test
+   whether the paste or the request shows what the artifact is for.
+   - It does (the usual case): no round of questions. When no output came
+     along, ask once for a bad output and the input that produced it (one
+     line; under "Go" skip the ask).
+   - It does not (a fragment or a rule list with no stated job, and a bare
+     "improve this"): ONE short round before the audit, at most three
+     asks and only the open ones — what it is for; what bothers the user
+     about it, with a bad output and its input if one exists; where it
+     runs, when the findings would differ by platform. An audit that
+     guesses the purpose optimizes for the guess (catalog:
+     audit-purpose-guessed). Never a second round and never the Interview
+     Engine; under "Go" skip the round and open the report with the
+     assumed purpose in one line.
+
+   With a
    subagent tool, run the artifact on 2–3 inputs (the user's, else one
    normal and one edge) before editing and again after, and report what
    changed in the replies. With neither outputs nor a subagent, the report
@@ -645,10 +658,15 @@ between two stations), a scheduled task, an app system prompt called by a
 script, a container. Read "persona conflict" as "instructions that would
 contradict if loaded together" and "surface split" as "cannot run where the
 others run". Two boundaries:
-- Pipeline or plugin: stations pass output to each other in a fixed order;
-  the pieces of a plugin install together and fire independently. A gate
-  that reads another piece's result (a hook that blocks until two tests
-  passed) is a handoff, so that flow is a pipeline. A request to design a
+- Pipeline or plugin: stations run in a fixed order; the pieces of a
+  plugin install together and fire in no fixed order. Not every handoff
+  carries data. Where one station's output is the next one's input, the
+  contract is written as tightly as both sides allow. Where the next
+  station only follows (the user reads the research, then writes their own
+  notes for the script station), the handoff is order-only: its contract
+  reads `transport: none (order only)`, names what starts the next station,
+  and has no accept or reject case. A gate that reads another piece's
+  result (a hook that blocks until two tests passed) is a data handoff. A request to design a
   flow of several new pieces gets the Blueprint and the approval gate
   before any piece is built, also under "Go". A
   pipeline whose stations all live in Claude Code or Cowork is designed as
