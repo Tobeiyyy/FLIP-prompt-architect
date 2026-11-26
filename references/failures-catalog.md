@@ -526,7 +526,7 @@ id: orthogonal-edit · type: structural · confidence: tested · version: 1 · t
 - **Signal:** the What-changed paragraph names more than the request; a diff line outside the requested section; an improvement applied instead of flagged.
 - **Fix:** minimal edit; the blast-radius paragraph (output-formats §EDITS) states what the change touches and what it deliberately leaves; other defects are flagged in one line under Known Limitations, never applied.
 - **Tier:** STRUCTURAL. **Artifact:** the diff or What-changed paragraph lists only the requested change; other findings appear as flags.
-- **Evals:** pa-07, pa-49
+- **Evals:** pa-07, pa-49, pa-89
 
 ### authority-laundering
 ```

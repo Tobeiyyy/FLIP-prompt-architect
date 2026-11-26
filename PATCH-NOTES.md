@@ -4,6 +4,11 @@ What changed for you as a user, newest first. Each entry is tested before it lan
 
 To update, pull the repo and install again (see [Install](README.md#install)).
 
+## 3.3 · 2026-11-26: a fix changes only what causes the problem
+
+- **Fixing a prompt that misbehaves:** the skill now changes only the line that causes the problem. A line that might also play a part is named as the next suspect and left alone. Before, it sometimes rewrote a second line nobody had asked about.
+- **Checked on real output:** a newsletter prompt that kept adding a summary did so in 4 of 4 drafts. With only the causing line removed, it did so in 0 of 4.
+
 ## 3.2 · 2026-11-26: software requests go straight to the coding session
 
 - **Software:** for an app, a tool or a bug fix that you build in a coding session, the skill no longer interviews you and no longer writes a long brief. It sends you to Claude Code and gives your request back, ready to paste. Two tests showed that its interview in front of the coding session's own questions roughly doubled cost and time for little gain.

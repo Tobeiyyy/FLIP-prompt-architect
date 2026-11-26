@@ -97,6 +97,15 @@ instead of a full B-audit:
    instruction producing X survives, the fix is wrong regardless of whether
    it would suppress the symptom.
 
+3b. **Reach of the fix.** Edit only the line(s) the trace shows produce the
+   reported behavior. A line that may push the same way but is not shown to
+   cause it is named in one line as the next suspect ("if it still happens,
+   this line is next") and left as it is. Removing a cause is no reason to
+   put a new rule in its place: one is added only when the removal leaves
+   the behavior undefined (rung d, with its justification). Every other
+   line of the prompt stays character for character (catalog:
+   orthogonal-edit).
+
 4. **Net-length discipline.** A misbehavior fix does not grow the prompt by
    default. Rungs a–c are typically length-neutral or negative. Growth
    requires the rung-d gap justification.
