@@ -60,17 +60,18 @@ The same interview can be built *into* a deliverable, so the result interviews i
 
 **Interview built in:** only when the procedure needs input only the user has.
 
-### Claude Code handoff brief
+### Software: hand-over to a coding session
 
 **Chosen when:** the request is software: several files, a repo, or a build-and-test loop. A chat prompt can't do this, so asking for "a prompt" still lands here.
 
-**Example** (pa-18): "Go — build me a tool that renames and reorganizes files across my repo."
-**What comes out:** a problem brief to paste as the first message of a fresh Claude Code session with [superpowers](https://github.com/obra/superpowers). It's not a spec or a plan: it gives the goal, constraints, what not to build, the context the repo can't show, and how to prove the work is done. Superpowers then writes the actual design with the repo in view.
+**Example** (pa-88): "i want an app to keep track of what i watch, play and read"
+**What comes out:** no interview and no brief. The reply sends you to Claude Code and gives your own sentence back, ready to paste, closed by one line: "Before writing code: ask me your open questions, then show me a short design and wait for my OK." With superpowers installed its brainstorming takes over; without it that line does the job.
 
-**Example** (pa-27): "Go — build me a habit tracker app with a polished custom UI, mobile-first, just for me."
-**What comes out:** the same brief, plus a section on visual direction and an explicit decision on whether to mock up the design in Claude Design first.
+**Example** (pa-37): "Go — Claude Code brief: our nightly ETL job … fails about one night in four with a timeout against the warehouse. Nobody has found why. Fix it."
+**What comes out:** a short handover note with your facts in your words, no guessed diagnosis, closing with "Before fixing: reproduce it, show me the cause, then fix."
 
-**Interview built in:** replaced. Claude Code runs its own design interview, so the brief answers the questions it will predictably ask (stack, scale, hosting) in advance. You only get asked what the brief couldn't foresee.
+**Example** (pa-50): a migration that will run for weeks of evenings with nobody watching.
+**What comes out:** the full brief, because nobody is there to answer questions: what the build may touch, what proves it is done, when to roll back, and when to stop and wait for you.
 
 ### Design, media and research prompts
 

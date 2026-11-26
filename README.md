@@ -2,7 +2,7 @@
 
 A Claude skill that turns a rough idea into a deployed AI system. It interviews you first, picks the right artifact class, and won't build the wrong thing.
 
-You describe the goal. The framework decides whether the answer is a one-shot prompt, a persistent assistant, a skill, a multi-prompt pipeline, a build brief for a coding agent, or nothing at all because a tool you already have does the job.
+You describe the goal. The framework decides whether the answer is a one-shot prompt, a persistent assistant, a skill, a multi-prompt pipeline, a hand-over to a coding session, or nothing at all because a tool you already have does the job.
 
 ## What comes out
 
@@ -23,7 +23,7 @@ flowchart TD
 | An assistant that first has to learn about you or your case | System prompt + trigger prompt | Claude Project, Gem, GPT | Yes, the full interview with its gates |
 | An assistant that applies fixed rules the same way every time | System prompt + trigger prompt | Claude Project, Gem, GPT | No, the rules are already known |
 | A procedure Claude should apply whenever it comes up | A skill | claude.ai, Claude Code | Only when the procedure needs input only you have |
-| Software | A handoff brief for a coding agent | Claude Code with superpowers | Replaced: the brief pre-answers what Claude Code's own brainstorming will ask |
+| Software | Your request, ready to paste into a coding session, with a short handover note at most. A full brief only for builds nobody watches | Claude Code, with or without superpowers | No: the coding session asks its own questions with the repo in view |
 | Posters, slides, layouts with your photos | A design prompt | Claude Design | As for one-shot prompts |
 | Images or video | A media prompt | An image or video model | As for one-shot prompts |
 | A complete, sourced overview of a topic | A research prompt | Research mode | As for one-shot prompts |
@@ -120,7 +120,7 @@ You get the artifact, ready to copy, plus at most three short lines on where it 
 
 **Test sets.** After it builds, audits or compares anything you will keep using, it offers a test set in one line: a handful of real inputs with the results they should give. Say yes and you get the cases, the graders and a run recipe, so a later change can be shown to be better or worse instead of guessed. Audits work the same way: real outputs come before opinions about the text, a pasted prompt that does not show what it is for gets up to three short questions before anything is changed, and a prompt that works is never marked down for not looking like this framework's own output.
 
-**Architectural pushback.** Ask it to merge two unrelated prompts and it refuses and offers alternatives. Ask for three separate projects sharing the same files and it recommends one container with three triggers. Ask for "a prompt" to build software and it hands you a coding-agent brief. The task decides the terminal, not your wording.
+**Architectural pushback.** Ask it to merge two unrelated prompts and it refuses and offers alternatives. Ask for three separate projects sharing the same files and it recommends one container with three triggers. Ask for "a prompt" to build software and it sends you to a coding session with your request ready to paste. The task decides the terminal, not your wording.
 
 **Economy.** Every generated deliverable goes through a deletion test: if removing a line changes no output, the line is cut. Comprehensive means the logic is complete, not that the prose is long.
 
@@ -148,9 +148,14 @@ Full, unedited session transcripts are in [`examples/`](examples/):
 
 More examples get added to the folder over time.
 
-## External dependencies (optional, used by Code routes)
+## Other tools it works with (none required)
 
-Deliverables for Claude Code (Handoff Briefs and skill briefs meant for Code) assume [superpowers](https://github.com/obra/superpowers) (by Jesse Vincent) is installed. It's a Claude Code plugin that supplies the method the framework hands off to: a brainstorming skill that turns the brief into a design doc with repo context, plan writing, and subagent-driven execution. Install it through Claude Code's plugin system (`/plugin install superpowers@claude-plugins-official`, or the + → Plugins menu in the desktop app). Without it, Code deliverables still work as plain opening prompts; you run the design conversation yourself.
+Nothing here has to be installed. For software, the skill does not interview you and does not write a long brief: the coding session asks its own questions with the repo in view, and two tests showed that an interview in front of it roughly doubled cost and time for little gain. What the skill hands you works either way:
+
+- **With [superpowers](https://github.com/obra/superpowers) (by Jesse Vincent) installed**, its brainstorming takes the request and runs the design conversation.
+- **Without it**, the text you paste ends with one line that makes Claude Code ask its open questions and show a short design before it writes code. In a test on three vague requests that line lifted plain Claude Code from 50% to 83% of what the user wanted.
+
+Briefs for skills name superpowers' skill writer or Anthropic's skill-creator, whichever you have, and say what to do with neither.
 
 Two more plugins show up only in specific briefs. Each brief that uses one gives its install step and a fallback:
 

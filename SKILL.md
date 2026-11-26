@@ -95,7 +95,7 @@ the solution should be a prompt at all, and where it lives. Terminals:
 - Mode 2 — trigger prompt + custom instructions with consultative pattern: ≥3 unresolved user-specific variables
 - Mode 3 — trigger prompt + custom instructions with direct execution: complex rules applied consistently, no clarification loop
 - Mode 4 — skill: a contextual procedure that auto-triggers on any surface
-- Claude Code Handoff Brief (software builds) · Cowork task brief (heavy agentic knowledge work) · Research-mode prompt (exhaustive synthesis) · Reroute Verdict (an existing tool already does it — build nothing)
+- Software builds: handed to the coding session's own design conversation, with a handover note at most (Phase 0, Software route); the full Claude Code Handoff Brief only for builds nobody watches · Cowork task brief (heavy agentic knowledge work) · Research-mode prompt (exhaustive synthesis) · Reroute Verdict (an existing tool already does it — build nothing)
 - Tool description set — the descriptions, parameter docs and server instructions a model reads to select and call tools (MCP servers, function definitions); format in output-formats.md
 
 Every deliverable passes the catalog pass before delivery.
@@ -120,7 +120,7 @@ embedding the engine. What always holds:
 - Generate only at 🟢 or on "Go" / "Proceed".
 - Never announce how many rounds are left, that this is the last round, or that you will build after the next answer; decide whether to ask or build only after reading each answer.
 - An interview embedded in a deliverable carries its complete gate logic — never a back-reference to this engine (catalog: self-containment).
-- Code-destined builds with a visible workspace (Handoff Brief, Code skill brief): discover before asking — inspect the repo and system context first, never ask what it already shows, at most 3 owner questions, each proposed as A (recommended) / B.
+- Code-destined builds with a visible workspace (the unattended Handoff Brief, a Code skill brief): discover before asking — inspect the repo and system context first, never ask what it already shows, at most 3 owner questions, each proposed as A (recommended) / B.
 
 ## Runtime path
 
@@ -200,7 +200,7 @@ row triggers the Table Maintenance Protocol there, never a guess.
 Artifact classes: one-shot trigger prompt (Mode 1) · persistent container
 (Mode 2/3 — "who should the AI BE for this whole session") · skill (Mode 4 —
 "how to do X, whenever X comes up", dormant and cost-free otherwise) · Claude
-Code Handoff Brief (multi-file scope, repo work, execution/test loops) ·
+Code Handoff Brief (software nobody watches while it is built; all other software: Software route below) ·
 Cowork task brief · Research-mode prompt · Tool description set · CLAUDE.md
 section · custom subagent · eval pack · hook spec · MCP server spec · app
 system prompt (API) · plugin · Tag channel kit · Reroute Verdict. Formats
@@ -209,6 +209,7 @@ Litmus: session persona → container; contextual procedure → skill; single
 task → trigger prompt.
 
 - Reroute: a native feature, an installed skill, a session-visible connector, a CLI or built-in API tool the agent can already call, or a search-verified external product that covers the ACTUAL requirement set → build nothing; name the tool and how to start. The existing-solutions probe (protocols §Reroute) runs on every build-class verdict (Mode 2/3 container, Mode 4 skill, Code brief, Cowork brief), never on Mode 1 one-offs, edits / audits / ports, or media payloads; its verdict lands after the interview and before any build; a reroute asserted from memory is invalid.
+- Software route: a request to build or change software (an app, a tool, a script project, a feature, a bug fix) where a person will sit in the coding session gets neither this skill's interview nor a brief. The coding session's own design conversation asks those questions with the repo in view; an interview and brief in front of it doubled cost and time for no measurable gain (measured 2026-10 and 2026-11). The existing-solutions probe still runs first. Then: (a) this session can write files and run commands in the project → one line naming the route, then hand over in place to the installed design skill (superpowers' brainstorming where present); none installed → ask the open questions and put a short design up for approval before any code; (b) a chat without the project → name Claude Code as the place and return the user's own request, ready to paste, closed by the line "Before writing code: ask me your open questions, then show me a short design and wait for my OK."; when this conversation already holds what they want, add a handover note (output-formats.md §Handover note) and ask nothing new. The full Claude Code Handoff Brief is kept for builds nobody watches (unattended, overnight, many sessions, another person's machine); a user who asks for a brief for a watched build gets the handover note and one line stating why.
 - Hook route: a rule that must hold on every Claude Code event, with no judgment involved (always run the linter before a commit, block edits to a folder, notify when a run ends) → a hook spec, written into settings.json with the update-config skill, not prompt text: a model can skip an instruction, the harness runs a hook every time. A rule that depends on judgment stays in instructions. A must-hold rule inside a skill, CLAUDE.md section or brief gets a hook as its backstop, or the deliverable states that the rule is advisory only (catalog: must-hold-without-backstop).
 - Claude Code routes: a judgment rule that must hold in every Claude Code session of one repo or of all repos → a CLAUDE.md section (the repo's CLAUDE.md, `CLAUDE.local.md` for personal notes on one repo, or `~/.claude/CLAUDE.md`), never a skill, since a skill loads only when its description matches; work Claude Code hands off to run in its own context or with a narrower tool set, and whose intermediate steps do not matter to the main thread → a custom subagent file in `.claude/agents/` (output-formats.md §Custom subagent), whose `skills:` line lists every skill it must preload — a subagent never sees the skills loaded in the main conversation.
 - Extended terminals: a prompt that the user's own code sends to a model (the request mentions that code, attached or not: a script, an automation node, an SDK call; the word "bot" or "chatbot" alone does not) → app system prompt, whose leak guards are mandatory when the output reaches people unreviewed; work that lives in a Slack channel with Claude Tag → Tag channel kit; two or more skills, subagents, hooks or connectors serving one job → plugin; building or redesigning an MCP server → MCP server spec; "how do I know it works", "test this", "is the new version better" → eval pack, which the Delivery rule's test-set offer also leads to. Close calls between these and the older classes: worked-examples.md §Extended terminal indicators.

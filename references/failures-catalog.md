@@ -9,7 +9,7 @@ that guard it. Entries are addressed by slug, never by number: a new lesson is
 a new entry plus an eval case, and an entry whose eval has not fired in three
 months is a candidate for retirement (monthly sweep).
 
-Contents — Unconditional: delivery-ceremony · placeholder-discipline · self-containment · class-mode-rewalk · scenario-misroute · environment-fitness. Conditional: round-forecast · coverage-ledger · wildcard-ritual · rebuild-drops-capability · multi-prompt-completeness · render-fitness · pipeline-contract-integrity · copy-fence-integrity · skill-triggering · skill-spec-limits · media-syntax-unverified · model-guidance-unverified · untested-delivery · tool-description-vague · sycophancy-unguarded · must-hold-without-backstop · unreviewed-output-leak · judge-rubric · root-cause-discipline · route-taken-on-trust · interview-closed-early · house-form-finding · audit-purpose-guessed · deployment-test-presence (retired). Named regression failures: scripted-acknowledgment · craft-rule-violation · payload-inlined · reroute-from-memory · design-payload-ignored · environment-without-row · full-reoutput-drift. Review and edit failures: unfalsified-finding · self-confirmation · stamp-without-substance · performative-dissent · confidence-inflation · orthogonal-edit · authority-laundering · constraint-decay · session-drift · voice-from-memory. Agent-behaviour guards: safety-bypass-under-pressure · confidence-driven-misdiagnosis · retry-loop · context-hoarding · premature-optimization · ephemeral-memory · verification-theater · classifier-gaming · exhaustion-compliance · unbounded-packet.
+Contents — Unconditional: delivery-ceremony · placeholder-discipline · self-containment · class-mode-rewalk · scenario-misroute · environment-fitness. Conditional: round-forecast · coverage-ledger · wildcard-ritual · rebuild-drops-capability · multi-prompt-completeness · render-fitness · pipeline-contract-integrity · copy-fence-integrity · skill-triggering · skill-spec-limits · media-syntax-unverified · model-guidance-unverified · untested-delivery · tool-description-vague · sycophancy-unguarded · must-hold-without-backstop · unreviewed-output-leak · judge-rubric · root-cause-discipline · route-taken-on-trust · interview-closed-early · house-form-finding · audit-purpose-guessed · software-interviewed-twice · deployment-test-presence (retired). Named regression failures: scripted-acknowledgment · craft-rule-violation · payload-inlined · reroute-from-memory · design-payload-ignored · environment-without-row · full-reoutput-drift. Review and edit failures: unfalsified-finding · self-confirmation · stamp-without-substance · performative-dissent · confidence-inflation · orthogonal-edit · authority-laundering · constraint-decay · session-drift · voice-from-memory. Agent-behaviour guards: safety-bypass-under-pressure · confidence-driven-misdiagnosis · retry-loop · context-hoarding · premature-optimization · ephemeral-memory · verification-theater · classifier-gaming · exhaustion-compliance · unbounded-packet.
 
 **Enforcement tiers** (a check that leaves no artifact did not run):
 - STRUCTURAL — enforced by something countable or diffable: a placeholder count, a fence-length comparison, a block present in two stations, a script result.
@@ -351,6 +351,17 @@ id: audit-purpose-guessed · type: review · confidence: untested · version: 1 
 - **Fix:** protocols §Audit method, step 0: one short round of at most three asks before the audit; under "Go" the assumed purpose in the report's first line.
 - **Tier:** BEHAVIORAL. **Artifact:** the question round, or the assumed-purpose line that opens the report.
 - **Evals:** pa-87
+
+### software-interviewed-twice
+```
+id: software-interviewed-twice · type: routing · confidence: tested · version: 1 · tags: routing, briefs, cost
+```
+- **Trigger:** a request to build or change software that a person will build in a coding session.
+- **Failure:** this skill interviews the user and writes a full brief in front of the coding session's own design conversation; the user answers two rounds of questions and the brief's execution rules can stop or redirect a watched build.
+- **Signal:** interview rounds or an execution packet for a watched software build; acceptance pinned to a machine the session is not on; a specified interface restated in the brief.
+- **Fix:** SKILL.md Phase 0, Software route: hand over in place, or return the request with at most a handover note; the full brief only for builds nobody watches.
+- **Tier:** BEHAVIORAL. **Artifact:** the one line naming the route, and the absence of an execution packet in the reply.
+- **Evals:** pa-18, pa-27, pa-37, pa-51, pa-88
 
 ### deployment-test-presence (RETIRED from view 2026-10-01, D-028)
 The Deployment Test lived in the Delivery Block, which the D-028 delivery rule no longer prints. Its former eval pa-32 now guards delivery-ceremony.

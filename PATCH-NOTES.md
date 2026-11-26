@@ -4,6 +4,14 @@ What changed for you as a user, newest first. Each entry is tested before it lan
 
 To update, pull the repo and install again (see [Install](README.md#install)).
 
+## 3.2 · 2026-11-26: software requests go straight to the coding session
+
+- **Software:** for an app, a tool or a bug fix that you build in a coding session, the skill no longer interviews you and no longer writes a long brief. It sends you to Claude Code and gives your request back, ready to paste. Two tests showed that its interview in front of the coding session's own questions roughly doubled cost and time for little gain.
+- **Works with or without superpowers:** the text you paste ends with one line that makes Claude Code ask its questions and show a short design first. In a test this lifted plain Claude Code from 50% to 83% of what the user wanted. With superpowers installed, its brainstorming takes over as before.
+- **Handover note:** if your chat already holds what you want, you get a short note with those points in your own words.
+- **Full brief:** kept for builds nobody watches, such as overnight runs.
+- **Tests now run in a clean session** that holds only the skill. Earlier comparisons ran inside the author's own setup. Rechecked clean, the current version is level with or better than the one before 3.0 (209 against 189 points on ten cases, two runs each).
+
 ## 3.1 · 2026-11-24: fixes from testing the interview over several rounds
 
 - **Pipelines:** a station may simply follow the previous one without taking anything from it. Before, the skill did not treat such a flow as a pipeline.

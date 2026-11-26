@@ -390,9 +390,12 @@ enabled, the connectors it calls), and 2–3 test inputs that SHOULD trigger
 it plus 1 that should NOT. The brief is written in plain words: this
 skill's own labels (mode card, Allergy, Deployment Test, catalog names)
 never appear in it — state what each one means instead (catalog:
-self-containment). Close with the usage note: "feed this to superpowers' writing-skills; it drafts,
-installs, and triggering-tests the skill where it runs; finish with
-`claude plugin validate` on the skills folder."
+self-containment). Close with the usage note: "feed this to superpowers' writing-skills or Anthropic's
+skill-creator, whichever is installed; it drafts, installs, and
+triggering-tests the skill where it runs; with neither, ask Claude Code to
+write the skill from this brief and try one request that should load it and
+one that should not; finish with `claude plugin validate` on the skills
+folder."
 
 Delivery Block as standard, including the Complementary Tooling line.
 
@@ -432,18 +435,67 @@ repo) or `~/.claude/agents/<name>.md` (every repo):
 Source: Claude Academy, Introduction to subagents (all lessons), read
 2026-11-23.
 
+#### 📝 Output Format for HANDOVER NOTE (software a person builds with a coding session)
+
+Selected by the Software route (SKILL.md, Phase 0) when a chat already holds
+what the user wants, or when they ask for a brief for a build they will
+watch. It carries what was said to the coding session and adds nothing. No
+interview runs for it.
+
+One fenced block, short enough to read in a minute:
+- The request in the user's own words, quoted and unchanged. An interface,
+  signature, file name or return format they named is copied character for
+  character, never extended or restated.
+- What this conversation already settled, one line each, in their words:
+  decisions, limits, preferences, what is ruled out. Nothing the user did
+  not state, and no invented answers to questions the coding session might
+  ask.
+- A conflict or risk inside what they stated gets one flagged line with the
+  alternative ("fix anything else you find" on a one-file change → findings
+  outside the named files go on a list for the user to decide).
+- A build with a custom UI adds one line: the look is an open design
+  question, plus the Claude Design pre-stage when one is warranted
+  (protocols §Design-vs-media).
+- Last line, always: "Before writing code: ask me your open questions, then
+  show me a short design and wait for my OK." For a defect: "Before fixing:
+  reproduce it, show me the cause, then fix."
+
+The note carries no execution packet, no acceptance evidence, no rollback
+condition, no execution rules, no dispatch note, no publish question, and
+no path or machine the coding session may not be on (a brief that pinned
+its acceptance to the target machine made a session opened elsewhere stop
+before it designed anything).
+
+Outside the block, at most two lines: where it goes (the first message of
+a Claude Code session opened in the project folder), and that an installed
+design skill such as superpowers' brainstorming takes over from there; the
+note's last line covers a session without one.
+
+With nothing settled in the conversation yet, there is no note: the reply
+names Claude Code as the place and returns the user's request ready to
+paste, with the note's last line under it in the same block, so a session
+without a design skill still asks and designs first.
+
 #### 📝 Output Format for CLAUDE CODE HANDOFF BRIEF
+
+Selected only for a build nobody watches (unattended, overnight, many
+sessions, another person's machine); every other software request takes
+the Software route and, at most, the Handover note above.
 
 🎯 Terminal Selected: Claude Code Handoff Brief
 Reasoning: [why this is a software build — multi-file scope, repo work,
 execution/test loops]
 [Deployment Header — Install/Invoke: "paste as the opening message of a
-fresh Claude Code session with superpowers installed"]
+fresh Claude Code session; with superpowers installed its brainstorming and
+plan steps take over, without it the session writes a short design file
+from this brief before any code"]
 
 The brief is NOT a spec, plan, or system prompt. Superpowers' brainstorming
 writes the design doc with repo context this Project cannot see; the brief's
 sole job is to make that interview rich. One fenced block containing:
-- Goal and success-state (one line each)
+- Goal and success-state (one line each). An interface, signature, file
+  name or return format the user specified is copied character for
+  character; the brief never extends or restates it.
 - Hard constraints and non-negotiables
 - Context the repo cannot reveal: user preferences, prior decisions,
   budget/scale expectations, environment quirks — and for anything with a
@@ -466,7 +518,9 @@ sole job is to make that interview rich. One fenced block containing:
   that proves done; never "works" — one command that exits non-zero on
   failure, plus what healthy output looks like; for UI work a screenshot
   compared with the mock; when the repo has no such command, building it is
-  the brief's first task) · rollback condition (the state that
+  the brief's first task; never tied to a machine or path the brief has
+  not been told the session runs on — what only the target machine can
+  show is listed as a deploy step for the user) · rollback condition (the state that
   means revert, and to what) · midpoint re-read (at the plan's midpoint,
   re-read this brief and report changed files, evidence, blockers, the
   smallest next diff). A brief missing any of these fields is not
