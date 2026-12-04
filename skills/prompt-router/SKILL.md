@@ -74,7 +74,9 @@ thing.
    ("is there a way to...", "is there an app for...") and names nothing to build. This exit
    is for the question alone: exits 1 and 2 run the same search unasked. A request to build, set up, schedule or stop re-pasting something is exit 1, also
    when the job recurs. A request to evaluate a tool or place "for the table" is exit 1 too:
-   `prompt-builder` keeps the table of what each place can do. It finds one that covers the
+   `prompt-builder` keeps the table of what each place can do. A question about what a Claude place can
+   do ("can my Project read a folder on my PC", "can Cowork click on a site") is exit 1 too,
+   without the search: load `prompt-builder`, read its table of places and answer from it. It finds one that covers the
    job → build nothing, name it and how to start. It finds none → exit 1, without a second
    search.
 

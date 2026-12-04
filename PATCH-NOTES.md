@@ -4,6 +4,13 @@ What changed for you as a user, newest first. Each entry is tested before it lan
 
 To update, see [Install](README.md#install).
 
+## 4.0.4 · 2026-12-04: "can my Project do that?" gets an answer
+
+- **Asked what a Claude place can do, it answers the question.** "Can my Project read a folder on my PC?" or "can Cowork click on a site?" gets a yes or no, taken from the skill's own table of what each place can do, and the place that can do it.
+- **Before, such a question started a build.** In 4 of 4 test runs the version before began to build something: instructions for the Project, or a Cowork task with a round of questions. This version answered in 4 of 4 and built nothing.
+- **The build is still one sentence away.** Each answer in the test closed by offering to build the thing for the place that fits.
+- **How it was tested:** two requests, two runs each on the old and the new version, compared by fixed text checks and by reading the replies. No judge ran for this one.
+
 ## 4.0.3 · 2026-12-04: 48 sentences inside the skills, reworded
 
 - **48 sentences in the skill files were reworded.** Each one stated a rule and then named its opposite in the same sentence. Now each states the rule alone. Where the second half carried an instruction of its own, that instruction is kept in plain positive words.
