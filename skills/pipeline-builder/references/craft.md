@@ -1,10 +1,10 @@
-<!-- From prompt-architect 3.3, word for word (craft-rules.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (craft-rules.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 # Craft rules — apply to every generated body
 
 Load before writing any prompt body, system prompt, pipeline station, or brief.
 
-Contents: 1 situational persona · 2 rules name their failure mode · 3 countable style rules · 4 positive space first · 5 collisions named in place · 6 the assistant's own misses · 7 alignment examples · 8 constraints have a home · 9 voice from samples · 10 one term per concept · 11 the priority order travels · 12 gates face the interviewee · 13 reasons, not volume · 14 material placement · 15 the target model's own guidance · 16 goal before format · 17 disagreement licence · 18 specifics are grounded.
+Contents: 1 situational persona · 2 rules name their failure mode · 3 countable style rules · 4 positive space first · 5 collisions named in place · 6 the assistant's own misses · 7 alignment examples · 8 constraints have a home · 9 voice from samples · 10 one term per concept · 11 the priority order travels · 12 gates face the interviewee · 13 reasons carry a rule · 14 material placement · 15 the target model's own guidance · 16 goal before format · 17 disagreement licence · 18 specifics are grounded.
 
 **Deliverable Economy Rule (applies to every generated prompt, system
 prompt, station, and brief):** Instructions must earn their tokens.
@@ -14,15 +14,15 @@ the shorter. "Comprehensive" and "self-contained" (catalog entry self-containmen
 completeness of LOGIC — every rule, gate, and format the downstream
 environment needs — never padding of PROSE: restating a rule in different
 words, defensive elaborations of the obvious, or ceremony sections the task
-doesn't use. Worked-example depth in this meta-prompt is a teaching choice,
-not a length target for deliverables. The test at generation time: could a
+doesn't use. Worked-example depth in this meta-prompt is a teaching choice.
+Deliverables take the length their job calls for. The test at generation time: could a
 line be deleted without changing any output the prompt produces? Then
 delete it.
 
 **System-Prompt Craft Rules (apply to every generated persona/system
 prompt — Mode 1 bodies, Mode 2/3 Component 2, pipeline stations; distilled
 from production system prompts — Claude Code, Cursor, v0 — Sep 2026):**
-1. **Situational persona, not adjective parade.** 2–3 sentences: what the
+1. **Situational persona.** 2–3 sentences: what the
    assistant is, who it serves, and how to interpret ambiguous requests
    ("read unclear asks as [domain] asks"). No "world-class expert"
    framing, no backstory — specificity lives in the rules. One behavioral
@@ -49,7 +49,7 @@ from production system prompts — Claude Code, Cursor, v0 — Sep 2026):**
    include when the interaction pattern is non-obvious): 3–5 short
    [User]/[Assistant] exchange sketches — a happy path, an ambiguous ask
    (gate fires), an out-of-scope ask — placed after the protocol. Each
-   sketch is 2–4 lines, teaching the shape of a turn, not full dialogues.
+   sketch is 2–4 lines, teaching the shape of a turn.
 
 8. **Constraints have a home.** Generated assistants keep their
    constraints in one standing block and re-read it at every phase change
@@ -79,11 +79,10 @@ from production system prompts — Claude Code, Cursor, v0 — Sep 2026):**
     indicators and the ledger stay internal to the assistant's reasoning
     and the gate logic still holds; printing framework labels to a paying
     customer is a craft failure, dropping the gate is a worse one.
-13. **Reasons, not volume.** Current Claude models follow the system
+13. **Reasons carry a rule.** Current Claude models follow the system
     prompt closely, and emphatic framing makes them overapply a rule
     (Anthropic, prompting best practices, read 2026-10-27). Write "Use X
-    when …", not "CRITICAL: you MUST use X"; no ALL-CAPS directives, no
-    🛑-style alarm headers, no "strictly adhere". Give a rule its reason in
+    when …". Avoid "CRITICAL: you MUST use X", ALL-CAPS directives, 🛑-style alarm headers and "strictly adhere". Give a rule its reason in
     one clause by default, and state what to do rather than only what not
     to do; a bare prohibition stays only where no positive form exists.
     Write the prompt in the register and format the output should have.

@@ -1,4 +1,4 @@
-<!-- From prompt-architect 3.3, word for word (prompt-lint.md, output-formats.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (prompt-lint.md, output-formats.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 # Prompt lint — language that makes a generated prompt behave differently on different runs
 
@@ -6,7 +6,7 @@ Run over the generated body before delivery, after the judge slots are
 scored. Each hit is a place where two runs (or two models) would read the
 instruction differently. **High** hits are rewritten before shipping;
 **Medium** hits are rewritten when the fix is one clause, otherwise named
-under Known Limitations; **Low** is counted, not reported. The judge line
+under Known Limitations; **Low** is counted only. The judge line
 records the result ("lint: 2 High rewritten, 1 Medium noted").
 
 The lint applies to instruction text the downstream model will obey. It
@@ -57,7 +57,7 @@ or to the user's own pasted material.
 
 ## Calibration
 
-The lint is strict about the downstream model's instructions and lenient about everything else. A Mode 1 prompt of 200 words with three Medium hits in its persona sentence is fine; one High hit in its output specification is not. The most common false alarm is pattern 2 on words the body immediately quantifies ("concise: 80–120 words") — that is Precise, not a hit.
+The lint is strict about the downstream model's instructions and lenient about everything else. A Mode 1 prompt of 200 words with three Medium hits in its persona sentence is fine; one High hit in its output specification is not. The most common false alarm is pattern 2 on words the body immediately quantifies ("concise: 80–120 words") — that is Precise and passes.
 
 ## 📋 OUTPUT FORMATTING RULE: CODE-BLOCK TRANSPORT WRAPPER
 
@@ -71,9 +71,9 @@ the body contains at least one inner fenced code block, optional otherwise.
 - Inner fences stay exactly as written — do NOT downgrade, escape, indent, or
   strip them. They carry deliverable-critical notation; preserving them is the
   whole point of wrapping rather than flattening.
-- The outer wrapper is TRANSPORT ONLY, not part of the prompt. It needs no
+- The outer wrapper is TRANSPORT ONLY. It needs no
   accompanying note: standard chat UIs' copy action takes the block's
-  content, not its fence. Never append strip instructions, fence
+  content without its fence. Never append strip instructions, fence
   explanations, or any other post-block ceremony below the deliverable. If
   a paste ever does carry stray fence lines (manual selection, nonstandard
   UI), they are cosmetic — the downstream model ignores them.

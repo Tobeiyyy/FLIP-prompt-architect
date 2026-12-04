@@ -1,4 +1,4 @@
-<!-- From prompt-architect 3.3, word for word (output-formats.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (output-formats.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 #### 📝 Payload Spec: MEDIA-GENERATION PROMPTS (Mode 1 subtype)
 

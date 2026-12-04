@@ -1,4 +1,4 @@
-<!-- From prompt-architect 3.3, word for word (protocols.md, failures-catalog.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (protocols.md, failures-catalog.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 **Failure-Report Detection (Scenario B sub-path):**
 
@@ -11,7 +11,7 @@ Treat as Failure Report when input matches ALL of:
    route Edit/Revision — but run the root-cause trace below anyway and flag
    in one line if the prescribed fix is a counterweight to a surviving cause)
 
-Failure reports are DIAGNOSTIC work, not additive work. Run this protocol
+Failure reports are DIAGNOSTIC work: find the cause before adding anything. Run this protocol
 instead of a full B-audit:
 
 1. **Root-cause trace (mandatory before any edit is proposed).** Locate why
@@ -30,8 +30,8 @@ instead of a full B-audit:
 2. **Fix hierarchy (strict order — take the highest rung that applies):**
    a. Tighten or rewrite the causal instruction in place
    b. DELETE the harmful, conflicting, or over-scoped instruction (REMOVE
-      blocks per the EDITS format — removal is a first-class fix, not a
-      last resort)
+      blocks per the EDITS format — removal is a first-class
+      fix)
    c. Restructure the affected section if its architecture invites the
       failure
    d. Additive guard clause — ONLY for genuine gaps, with a one-line
@@ -73,7 +73,7 @@ EDITS delivery in the same or a referenced conversation and asks for
 confirmation ("like this?", "check", "applied correctly?", or a bare paste
 following an edit batch).
 
-This is DIFF work, not audit work. Do not open new findings. Protocol:
+This is DIFF work. Do not open new findings. Protocol:
 
 1. Diff the returned artifact against the delivered blocks, one verdict per
    block: ✅ applied / 🟡 applied at wrong anchor or with altered text

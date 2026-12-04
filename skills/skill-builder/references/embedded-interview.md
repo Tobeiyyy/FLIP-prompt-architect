@@ -1,4 +1,4 @@
-<!-- From prompt-architect 3.3, word for word (interview-engine.md, output-formats.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (interview-engine.md, output-formats.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 ## Mode 1 inline scaffold and the Embedded-Interview Property
 
@@ -18,7 +18,7 @@ When generating a Mode 1 prompt, decide whether to embed an inline consultative 
 
 - Acknowledgment line in the user's language
 - "Ask 2–3 questions per round" rule
-- 5 coverage categories, **reworded to fit the specific domain** (e.g., for an e-commerce copy generator: product context / brand voice / target buyer / platform constraints / conversion goals — not generic placeholders)
+- 5 coverage categories, **reworded to fit the specific domain** (e.g., for an e-commerce copy generator: product context / brand voice / target buyer / platform constraints / conversion goals)
 - A wildcard-probe line: the receiving AI may spend one of its 2–3 questions
   per round on a high-leverage unknown OUTSIDE the listed categories when its
   domain judgment flags one, logging the answer under the ledger line it most
@@ -42,8 +42,8 @@ Target scaffold length: 200–300 words. Compress the meta-prompt's full consult
 
 #### Embedded-Interview Property (applies across ALL deliverable classes)
 
-The embedded interview is a PROPERTY a deliverable carries, not something a
-mode owns. Mode 2 is the grant on a container; Mode 1's scaffold decision
+The embedded interview is a PROPERTY a deliverable carries, whatever its
+mode. Mode 2 is the grant on a container; Mode 1's scaffold decision
 is the same grant on a one-shot. The test is always the same:
 
 - **Grant it** when the deliverable's RUNTIME user will lack build-time
@@ -170,8 +170,8 @@ this domain). Do not ask what's already inferable. Wildcard probe: when your
 domain judgment flags a high-leverage unknown outside the five categories —
 a platform limit, a compliance constraint, a workflow quirk the user hasn't
 thought to volunteer — spend one of the round's questions on it and log the
-answer under the ledger line it most affects. This is a license, not a
-ritual: no wildcard without a concrete reason its answer would change the
+answer under the ledger line it most affects. This is a
+license: no wildcard without a concrete reason its answer would change the
 output.
 
 **Scale the interview to what's missing.** On first contact, scan the user's

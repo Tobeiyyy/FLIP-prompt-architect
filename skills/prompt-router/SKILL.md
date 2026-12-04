@@ -26,8 +26,8 @@ and why in one line and take it unless they object.
 Take it without a word. A chat shows every line you write, also a line between two skill
 loads, so the next thing you produce is the skill load itself (the reply, where an exit
 loads nothing): no
-exit number, no skill name, nothing about loading or handing over. They asked for a thing,
-not for a process.
+exit number, no skill name, nothing about loading or handing over. They asked for a
+thing.
 
 1. **Build it → look for something ready-made, then load the builder for its type.** Before
    every build, also under "Go": load `tool-scout` and run its search on the job as the user

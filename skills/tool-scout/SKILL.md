@@ -20,7 +20,7 @@ conversation.
 - the prompt-router skill has started and neither it nor the skill it loaded
   (prompt-fixer, before a rebuild) has loaded this one - before a build they
   load this skill themselves; running both is double work
-- it is a knowledge question, not a tooling need
+- it is a knowledge question
 - work is already underway on a solution the user chose - do not relitigate
   a decision mid-build (the project-retro skill handles hindsight)
 - the need is a one-off Claude can simply do in the chat right now
@@ -46,7 +46,7 @@ Every finding carries two labels. **Evidence tier** - how you know it fits:
 T1 tried it in this session · T3 official docs read · T4 README or issues
 read · T5 user reports (Reddit, forum) · T6 inferred from the name, the
 description or the star count. Stars, registry presence and scanner badges
-are distribution signals, not fit signals and not safety signals. **Freshness**
+are distribution signals. Fit and safety have to be shown another way. **Freshness**
 - the date of the newest evidence and its window: 7 days for news and prices,
 30 days for AI tooling and software (skills, MCP servers, model features),
 90 days for SaaS and general tools, 180 days for academic or policy sources,

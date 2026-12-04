@@ -1,4 +1,4 @@
-<!-- From prompt-architect 3.3, word for word (interview-probes.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (interview-probes.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 # Interview probes — turning a vague requirement into a countable one
 
@@ -66,4 +66,4 @@ assumption, it is a skipped question.
 2. Batch: at most three probes in a round, ordered by how much of the output they change; the rest wait for the next round or become announced assumptions.
 3. Phrase as "to get this right" and offer options; never "your input is vague".
 4. When the user already gave a number, a list or an anchor, confirm it in the ledger line and move on. A probe on an answered phrase is the failure this file exists to prevent.
-5. An answered probe lands in the ledger line for category 3 as the number or rule it produced, not as the original adjective.
+5. An answered probe lands in the ledger line for category 3 as the number or rule it produced, which replaces the original adjective.

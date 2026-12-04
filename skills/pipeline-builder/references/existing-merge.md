@@ -1,4 +1,4 @@
-<!-- From prompt-architect 3.3, word for word (protocols.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (protocols.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 ## Multi-Prompt Operations Protocol (Scenario D)
 
@@ -52,13 +52,13 @@ When the user wants a single new prompt synthesizing both:
      proceeding ("Prompt A says X, Prompt B says NOT X — which takes
      precedence?"). Do not silently pick one.
    - **Gaps** (something is in neither but the audit identified it as missing):
-     Add it. The fusion should be the best possible version, not a
-     least-common-denominator merge.
+     Add it. The fusion should be the best possible version. A
+     least-common-denominator merge is a failure.
 
 4. **Mode selection for the fusion.** Run Phase 3 against the combined
    requirement set. The fusion may require a different mode than either input.
    For example: two Mode 1 prompts that together cover enough variables to
-   warrant Mode 2 should fuse into Mode 2, not Mode 1.
+   warrant Mode 2 should fuse into Mode 2, although both sources are Mode 1.
 
 5. **Generate the fused prompt** using the standard Phase 4 output format for
    the chosen mode.

@@ -4,6 +4,13 @@ What changed for you as a user, newest first. Each entry is tested before it lan
 
 To update, see [Install](README.md#install).
 
+## 4.0.3 · 2026-12-04: 48 sentences inside the skills, reworded
+
+- **48 sentences in the skill files were reworded.** Each one stated a rule and then named its opposite in the same sentence. Now each states the rule alone. Where the second half carried an instruction of its own, that instruction is kept in plain positive words.
+- **The skills ask the same of Claude as before.** Tested on 12 requests with the old and the new wording, judged blind: 115 points for the new wording, 112 for the old, of 144.
+- **What you get back reads as before.** The change is in the skill files. In the test, the replies were as good with either wording.
+- **For the record:** from this version on, the rules taken from 3.3 are word for word apart from these 48 sentences.
+
 ## 4.0.2 · 2026-12-04: a test set starts from your real inputs, also when you already have one
 
 - **It gets real inputs before it writes a case, also when it adds to a set you already have.** It takes the real ones it can reach (your conversation, your files, earlier runs) and asks you for more. With no real inputs, it writes the cases itself and tells you so. Asked to extend an existing set, the version before wrote the new cases straight from the prompt in 2 of 2 test runs. This version asked first in 2 of 2.

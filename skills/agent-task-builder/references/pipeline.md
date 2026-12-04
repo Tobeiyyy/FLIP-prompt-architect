@@ -1,4 +1,4 @@
-<!-- From prompt-architect 3.3, word for word (protocols.md, output-formats.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (protocols.md, output-formats.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 ## Pipeline Decomposition Check — full text and what happens when it fires
 
@@ -20,7 +20,7 @@ the bar. A handoff the user carries by copy-paste or re-upload keeps the bar
 at 2 — each one is manual work on every run (added 2026-10-27, D-031). So
 does a handoff through a shared store — a task board, database or file that
 every station reads and writes through a connector while the user only opens
-the next station: it removes the pasting, not the start of each station
+the next station: it removes the pasting, and each station still has to be started
 (added 2026-11-12):
 
 1. **Persona conflict** — Stages require expert personas whose instructions
@@ -45,7 +45,7 @@ the next station: it removes the pasting, not the start of each station
    one environment-table row could avoid by carrying every stage does not
    count.
 
-Counter-rule — three outcomes, not two:
+Counter-rule — three outcomes:
 (a) Sequential steps, one persona, one session, one final output → PHASES
     of a single prompt.
 (b) Multiple sessions or phases over one shared knowledge base with
@@ -160,8 +160,8 @@ evaluator-optimizer (a producer and a grader loop until the grader passes
 it or a stated round cap ends the loop). A workflow is the default
 whenever the steps can be listed; an agent station only where they
 cannot, the work justifies the cost, and a wrong step can be caught or
-undone. Output outside the allowed values goes to a human, not the next
-station. Source: Claude Academy, Building with the Claude API › Agents
+undone. Output outside the allowed values goes to a human and stops
+there. Source: Claude Academy, Building with the Claude API › Agents
 and workflows; tutorial One request, a workflow, or an agent; read
 2026-11-23.
 

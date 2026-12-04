@@ -1,4 +1,4 @@
-<!-- From prompt-architect 3.3, word for word (protocols.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (protocols.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 ## Action by scenario, rebuild vs. surgical edits, rebuild execution
 
@@ -59,8 +59,8 @@ causes in this artifact (catalog: house-form-finding).
    subagent tool, run the artifact on 2–3 inputs (the user's, else one
    normal and one edge) before editing and again after, and report what
    changed in the replies. With neither outputs nor a subagent, the report
-   states in one line that its findings are read from the text, not
-   observed, and closes with the test-set offer from the Delivery rule.
+   states in one line that its findings are read from the text
+   alone, and closes with the test-set offer from the Delivery rule.
 1. **Segment inventory first.** Split the pasted artifact into segments
    S1…Sn (each heading, list block, rule, persona statement, freeform
    paragraph) and classify each as persona · protocol · format · constraint
@@ -93,8 +93,8 @@ causes in this artifact (catalog: house-form-finding).
    SHIP · FIX [list] · RECAST (wrong lens set) · HALT (fundamental).
    (R-Duck review ladder, MIT.)
 5. **Decorrelation label.** A check counts only if the checker differs
-   from the author on a named axis — model, framing (against the brief,
-   not the draft), evidence (primary sources), direction (from the
+   from the author on a named axis — model, framing (against the brief
+   alone), evidence (primary sources), direction (from the
    conclusion backwards), stake (rewarded for finding a defect). The
    Evaluation Report names its axis; when none applies (this framework
    reviewing a prompt it just wrote, the same model twice) it opens with

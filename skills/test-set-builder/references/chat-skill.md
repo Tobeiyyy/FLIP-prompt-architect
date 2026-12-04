@@ -1,4 +1,4 @@
-<!-- From prompt-architect 3.3, word for word (output-formats.md). Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
+<!-- From prompt-architect 3.3 (output-formats.md), word for word apart from the rewrites in build/style_edits.py. Made by evals/outcome/chain/build/type_skills.py; change the source and the script, never this file. -->
 
 #### 📝 Output Format for MODE 4 (Skill)
 
@@ -23,13 +23,13 @@ SKILL.md in one fenced block —
 best practices and Claude Academy's agent-skills course; fable-mythos skill
 standards + Agents-of-AI mode card, both MIT):
 - Step zero, stated in the Reasoning line: the workflow is repeated; a
-  one-off task gets an answer, not a skill.
+  one-off task gets an answer only.
 - Build order: the ≥ 4 eval cases first, then one run of them without the
   skill (a fresh subagent where one exists) to record what Claude already
   gets right; the body covers only the gaps that run showed.
 - Name: at most 64 characters, lowercase letters, digits and hyphens only,
   never containing "claude" or "anthropic"; specific enough not to collide
-  with an installed skill ("frontend-review", not "review").
+  with an installed skill ("frontend-review" where "review" would collide).
 - Description: at most 1,024 characters, third person ("Writes…", never
   "I…" or "You…"), what it does and when to use it in the first sentence
   (Claude Code's skill listing cuts long descriptions from the end), then

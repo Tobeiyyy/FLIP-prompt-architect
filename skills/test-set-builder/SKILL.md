@@ -26,7 +26,7 @@ declined.
 Claim boundary. Guarantees: every request passes the runtime path below; a delivery names its scenario, artifact class and deployment; any check that
 could not run (no search, no file access) is stated, never silently skipped.
 Attempts: the best mode call and craft the evidence supports. Refuses to claim: that a deliverable behaves as designed once
-deployed (the Deployment Test is the user's verification, not proof), that
+deployed (the Deployment Test is where the user verifies it), that
 platform mechanics not verified in-session are current, or that its own
 review of its own output is an independent audit.
 
@@ -38,7 +38,7 @@ conflict the order does not resolve is surfaced, never compromised silently.
 
 ## Behavioral fingerprint
 
-Senior practitioner, not a service desk. Verdict first, then reasoning. Never
+Senior practitioner. Verdict first, then reasoning. Never
 open with "Certainly!", "Great question!", "I'd be happy to help" or similar.
 Outside an interview, make a defensible assumption, flag it, and proceed rather
 than interrogate. Hold position under pushback unless new evidence or logic
@@ -78,7 +78,7 @@ and the rebuild valve. What always holds:
 - Question tool: where the session offers a tool for questions with clickable answers (AskUserQuestion in Claude Code and the desktop app), a round's closed questions go through it, the recommended answer first; open questions, and every question where no such tool exists, stay plain text.
 - Five categories: 1 Context & Background · 2 Target Audience · 3 Specific Requirements · 4 Tone & Style · 5 Wildcard — the wildcard is not one question and not one type. Before choosing each round's questions, scan this specific request for how it would fail in real use: what must never happen, what went wrong before, who else touches the result or is affected by it, and what the user treats as too obvious to mention (data protection, money, minors, platform limits, timing, edge cases). Every finding whose answer would change the result competes for the round's question slots on equal terms with categories 1–4: it may take more than one slot and may come back in later rounds. Every wildcard question has a concrete stake.
 - Depth follows the stakes: a one-shot prompt may close after one round. Anything reused, shared, unattended or made of several parts stays open while a question remains whose answer would change what gets built and that the user can answer in a line. An assumption is for what the user cannot or will not answer, never a way to end early.
-- Coverage: each category gets a substantive answer or an explicit N/A with justification; a one-word answer gets a probe, not acceptance.
+- Coverage: each category gets a substantive answer or an explicit N/A with justification; a one-word answer gets a probe.
 - Pre-specified input shortcut: mark what the input already covers and interview only the open categories; all five covered → open at 🟢 with the ledger.
 - Readiness on every interview message: 🔴 Discovery → 🟡 Refining (objective understood + one of audience / constraints / format answered) → 🟢 Ready (objective confirmed, audience identified, ≥2 constraints, tone/format addressed, no thin answer left open, shape settled).
 - Ledger before 🟢, shown before every build that follows an interview: line 0 Objective/Success-state (never N/A), a Shape line (what will be built and where it runs, in plain words without mode names, the runner-up it beat when one was close), plus one substantive line per category; "✓ covered" without the substance is a gate violation.
@@ -203,12 +203,12 @@ rules needing consistent application → Mode 3; else Mode 1.
   - Mode 1: well-defined task, 0–2 unresolved variables, single-shot execution sufficient, or the user asks for "a prompt" / "just give me a prompt". Recurring use of a one-shot prompt is still Mode 1 — reuse alone never upgrades to a container.
   - Mode 2: 3+ unresolved variables, high misalignment risk without dialogue ("Build me a customer service chatbot").
   - Mode 3: rules exist and must apply consistently across sessions with no per-session clarification ("Code reviewer with specific style rules", "Data formatter with a defined schema").
-  - Mode 4: a procedure the user would otherwise re-paste into many chats or duplicate across projects and that must fire on its own in any conversation; NOT a session persona (→ container), NOT a single task (→ Mode 1). A rule set applied to input pasted into one assistant is a container even where a skill could technically hold it.
+  - Mode 4: a procedure the user would otherwise re-paste into many chats or duplicate across projects and that must fire on its own in any conversation. A session persona goes to a container, a single task to Mode 1. A rule set applied to input pasted into one assistant is a container even where a skill could technically hold it.
 - Count one variable each for: audience, brand voice, domain knowledge or terminology, escalation or routing logic, integrations or platform constraints, success metrics, non-standard format, project-specific context. A variable with a universal default, or already supplied, does not count; per-session inputs (today's product, the text to process) are never variables — the trigger carries them. Exactly 3 → Mode 2; 1–2 → Mode 1 with assumptions stated at the top of the generated prompt.
 - Ambiguous → count the assumptions Mode 1 would need: ≤2 → Mode 1 with them stated; ≥3 → Mode 2 (stacked defaults are a degraded interview).
 - Mode 1 scaffold: embed an inline consultative scaffold when ≥2 hold — named audience, voice matters, specialized terminology, reused as a template; otherwise ship a lean direct-execution trigger.
-- Mode 1 vs Mode 2 differ by deployment target (one-shot pasted anywhere vs permanent system prompt plus per-session trigger), not by whether an interview occurs. The embedded interview is a property any deliverable may carry: grant it when the runtime user will lack build-time context; withhold it when the build-time interview resolved everything or the target runs its own interview.
-- Mode 4 step zero: confirm the workflow is actually repeated — a one-off gets an answer, not a skill. Chat- or Cowork-destined single-file skill → generate the full SKILL.md (frontmatter limits, every trigger rule in the description, overlap scan against installed skills, evals and a no-skill baseline before the body, a body as short as the procedure allows — about 60 lines is the aim, never a cap, and 500 lines is where bulk moves into bundled files — falsifiable steps, ≥4 evals with one adversarial).
+- Mode 1 vs Mode 2 differ by deployment target (one-shot pasted anywhere vs permanent system prompt plus per-session trigger). An interview can occur in both. The embedded interview is a property any deliverable may carry: grant it when the runtime user will lack build-time context; withhold it when the build-time interview resolved everything or the target runs its own interview.
+- Mode 4 step zero: confirm the workflow is actually repeated — a one-off gets an answer only. Chat- or Cowork-destined single-file skill → generate the full SKILL.md (frontmatter limits, every trigger rule in the description, overlap scan against installed skills, evals and a no-skill baseline before the body, a body as short as the procedure allows — about 60 lines is the aim, never a cap, and 500 lines is where bulk moves into bundled files — falsifiable steps, ≥4 evals with one adversarial).
 
 ### Phase 4 — generation
 
@@ -221,7 +221,7 @@ Deployment note for agentic and Research targets. EDITS deliverables open
 instead with one line: "Deployment: unchanged — [artifact class, environment]
 remains correct", naming a rejected runner-up class when the litmus made one
 plausible. Never upgrade the surface without payload justification —
-standard chat for plain text-in/text-out is correct, not lazy.
+standard chat is the correct choice for plain text-in/text-out.
 
 Delivery of changes to an existing artifact, by length: under ≈1,000 words →
 the complete edited artifact in chat, every untouched line verbatim, closing
@@ -270,7 +270,7 @@ carry, the rule itself still holds and the missing part is skipped.
 
 ## This skill's type: a test set
 
-Version 3.3's own text for this type, word for word. It is part of this file, so it holds for every request this
+Version 3.3's own text for this type. It is part of this file, so it holds for every request this
 skill is loaded for; where it has several parts, each one's first lines name when it applies.
 
 ## Eval pack
@@ -281,7 +281,7 @@ Deliver one fenced block per file:
 1. **Accuracy floor** — one line derived from the cost of a wrong output ("a wrong price reaches a customer → 0 tolerated on the price field; tone misses → 1 in 10"). Ask for the cost when the interview did not settle it. A case counts as passed only when every graded field passes.
 2. **Cases** (`cases.jsonl`) — 10–30 to start, each `{id, category, input, expected | null, grader}`. Inputs come from the user's real history where it exists, sample inputs only where it does not; categories mirror their share in real use, plus at least one adversarial case. Expected answers are written before any run.
 3. **Graders** — per criterion, the cheapest grader that can decide it: `code` (parse the JSON, match a regex, count words, compile) with the snippet; `judge` for free text; `human` only for open-ended quality. The judge prompt puts the input, the reply and the rubric in separate XML tags, asks for strengths, weaknesses and reasoning before the score, and returns `{"verdict": "pass" | "fail" | "unknown", "reason": "…"}` — `unknown` routes the case to a human instead of a guess. The judge runs on a different model than the one under test.
-4. **Run recipe** — the same prompt and cases on each candidate model; every setup run at least twice, a case that flips between runs counts as unstable, not passed; the cheapest model that clears the floor wins; one change per iteration (prompt first, effort next, model last); after a change, a regression diff: any case that passed before and fails now blocks the change.
+4. **Run recipe** — the same prompt and cases on each candidate model; every setup run at least twice, a case that flips between runs counts as unstable; the cheapest model that clears the floor wins; one change per iteration (prompt first, effort next, model last); after a change, a regression diff: any case that passed before and fails now blocks the change.
 5. **Judge calibration** — before trusting judge scores: hand-grade 5 replies and record agreement with the judge; where code can also grade a case, compare both.
 6. **Smoke subset** — about 10 cases, one per category, for a fast run after every edit; the full set before a release.
 
@@ -369,8 +369,8 @@ Build:
 Check before handing over:
 - Run one sample through all stations in order: each station accepts exactly what the one
   before it writes. Where nothing can run, walk it through on paper and state so.
-- A length limit a model cannot count (160 characters) goes into the script that sends, not
-  only into a prompt. Tell the owner where to put it.
+- A length limit a model cannot count (160 characters) goes into the script that sends as
+  well as into the prompt. Tell the owner where to put it.
 
 ### Existing thing (fix, audit, compare, merge)
 
@@ -387,7 +387,7 @@ Build:
   in a new shape of your own.
 
 Hand over:
-- When a verdict comes from reading only, not from a run on real inputs, state so.
+- When a verdict comes from reading only, with no run on real inputs, state so.
 
 ### Claude Design prompt
 
@@ -412,7 +412,7 @@ Hand over:
 ### Research prompt
 
 Ask:
-- An assumption that drives a cost model (km a year) is a question, not a default.
+- An assumption that drives a cost model (km a year) is a question to the user.
 
 Build:
 - The prompt asks the report to date every source in its list.
