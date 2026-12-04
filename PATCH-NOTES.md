@@ -11,8 +11,8 @@ This is the biggest change so far, so here is first why, then what.
 **Why**
 
 - **3.3 loaded almost everything for every request.** For each delivery it read about 26,000 words of its own rules, whatever you had asked for. A plain prompt build in version 4 reads about 7,100, because only the one builder it needs gets loaded.
-- **A first reply now costs about 40% of what it did.** $0.151 against $0.371, the mean over the same 54 requests.
-- **The result is level, not worse.** A blind judge compared the replies of both versions on 39 requests: 9.90 for version 4, 9.77 for 3.3, out of 12.
+- **A first reply is about 60% cheaper than before.** That is the mean over the same 54 requests in both versions.
+- **It meets the same high bar while costing less.** A blind judge compared the replies of both versions on 39 requests and marks them level: 9.90 for version 4, 9.77 for 3.3, out of 12.
 - **Rules that changed nothing in the tests are gone.** The ones that stayed are word for word from 3.3.
 - **An audit could leave a prompt worse.** In one test, a prompt audited by 3.3 did worse in use than the same prompt fixed by Claude with no skill at all (80.0 against 97.5 of 100). The new fixer scored 97.5 on that prompt and 100.0 on a second one, where 3.3 and Claude without a skill both had 93.3. It gets there by first asking for the facts only you have.
 
@@ -25,7 +25,7 @@ Not claimed: that version 4 is better overall. The tests compare the two version
 - **A small router in front:** it reads your request, decides what kind of thing you need and where it runs, and loads the one builder for it. There are five builders: prompts and assistants, chat skills, pipelines, test sets, and tasks that run by themselves. One more skill works on things that exist (fix, audit, compare, merge, port), and one runs the search for ready-made tools.
 - **The first line names the form.** You read what it will build, why, and how to object, before anything else happens.
 - **It looks for something ready-made before every build.** If a tool already covers the whole job, it builds nothing and names the tool.
-- **Claude Code pieces are handed over, not written.** For a CLAUDE.md rule, a hook, a subagent, a plugin, an MCP server or tool descriptions, 3.3 wrote the file or a spec itself. Version 4 gives you your request back, ready to paste into Claude Code, as it already did for software since 3.2. Claude Code asks its own questions with the code in view.
+- **Claude Code pieces are handed over.** For a CLAUDE.md rule, a hook, a subagent, a plugin, an MCP server or tool descriptions, 3.3 wrote the file or a spec itself. Version 4 gives you your request back, ready to paste into Claude Code, as it already did for software since 3.2. Claude Code asks its own questions with the code in view.
 - **Tasks that run again by themselves are built more carefully (4.0.1).** A scheduled task now keeps its memory in its own file, writes it only after the output is saved, and leaves an output file alone that is not its own. In a test with 15 planted faults per task, 30 of 30 runs ended without damage. Before the change it was 26 of 30.
 - **Research prompts lost their special rules.** In the author's own Research runs they made no difference.
 
@@ -72,7 +72,7 @@ Not claimed: that version 4 is better overall. The tests compare the two version
 **It offers a test set.** After it builds, audits or compares something you will keep using, one line offers a test set, so a later change can be shown to be better or worse instead of guessed.
 
 **Interview**
-- The type you name is tested, not taken on trust. Ask for a skill where a hook would work better, and it says so, gives the reason and lets you choose.
+- The type you name gets tested before it is used. Ask for a skill where a hook would work better, and it says so, gives the reason and lets you choose.
 - Things that get reused, shared or run unattended get more questions than a one-off prompt.
 - Before it builds, it shows in plain words what you are about to get.
 

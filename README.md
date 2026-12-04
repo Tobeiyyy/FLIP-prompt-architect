@@ -64,11 +64,11 @@ To update later:
 | `prompt-fixer` | Work on something that exists: fix, audit, compare, merge, port |
 | `tool-scout` | The search for something ready-made. It also starts by itself when you look for a tool in a normal chat |
 
-Only the router starts on a build request. The other skills load when the router sends the request to them, so a request loads the one builder it needs and not the rest.
+Only the router starts on a build request. The other skills load when the router sends the request to them, so a request loads only the one builder it needs.
 
 ## Using it well
 
-- Describe what you want, not the form. "I want a solution that sorts my receipts" routes better than "write me a prompt for receipts". If you name a form and another one fits better, it says which and why.
+- Describe the result you want and leave the form to it. "I want a solution that sorts my receipts" routes better than "write me a prompt for receipts". If you name a form and another one fits better, it says which and why.
 - When a prompt misbehaves, paste it and describe what goes wrong. Don't prescribe the fix. It finds the line that causes the problem and changes only that line.
 - Ask "what can this do" for a short overview with an example that fits your chat.
 
@@ -78,8 +78,8 @@ Nothing else has to be installed. In a Claude Code session the router names a sp
 
 Version 4 was compared with 3.3 on the same requests, in clean sessions that held only the skills.
 
-- **Cost:** a first reply costs about 40% of what it did in 3.3 ($0.151 against $0.371, mean over 54 requests).
-- **Quality:** a blind judge marks the two level: 9.90 for version 4 and 9.77 for 3.3, out of 12, on 39 requests.
+- **Cost:** a first reply is about 60% cheaper than in 3.3 (mean over 54 requests).
+- **Quality:** it meets the same high bar while costing less. A blind judge marks the two versions level: 9.90 for version 4 and 9.77 for 3.3, out of 12, on 39 requests.
 - **Routing:** with the plugin installed, the router started and picked the right builder in 10 of 10 test requests. On twelve requests the author typed on claude.ai, it started on 11.
 - **Runs nobody watches:** tasks built for a schedule were run with 15 planted faults each, such as a lost memory file or an output file that cannot be written. 30 of 30 runs ended without damage.
 
