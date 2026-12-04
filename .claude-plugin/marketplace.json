@@ -1,0 +1,14 @@
+{
+  "name": "tobeiyyy",
+  "description": "Tobe's Claude plugins. For now one: prompt-router.",
+  "owner": {
+    "name": "Tobe"
+  },
+  "plugins": [
+    {
+      "name": "prompt-router",
+      "source": "./",
+      "description": "Builds, fixes and tests what an AI follows: prompts, assistants, skills, pipelines, test sets and task briefs. It looks for something ready-made first, then routes the request to the fitting builder."
+    }
+  ]
+}

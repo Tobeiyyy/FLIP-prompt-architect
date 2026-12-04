@@ -1,0 +1,8 @@
+{
+  "name": "prompt-router",
+  "version": "4.0.1",
+  "description": "Builds, fixes and tests what an AI follows: prompts, assistants, skills, pipelines, test sets and task briefs. It looks for something ready-made first, then routes the request to the fitting builder.",
+  "author": {
+    "name": "Tobe"
+  }
+}
