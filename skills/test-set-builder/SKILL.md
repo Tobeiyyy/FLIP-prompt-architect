@@ -342,10 +342,19 @@ Check before handing over:
 
 ### Test set
 
-Ask first:
-- For real inputs: messages, files or cases the thing has really received, the odd ones
-  included. Cases written from the prompt alone catch only what a careful reader would find;
-  a fault that lives in the owner's real inputs is caught only with those inputs.
+First, also when you add to a set that exists:
+- Get real inputs: messages, files or cases the thing has really received, the odd ones
+  included. Take the ones you can reach (this conversation, the owner's files, earlier runs),
+  then ask the owner for more and write no case before the answer. Cases written from the
+  prompt alone catch only what a careful reader would find; a fault that lives in the owner's
+  real inputs is caught only with those inputs.
+
+Build:
+- A set that exists keeps its file and its fields. Name in one line each part of the text
+  above that it lacks.
+
+Hand over:
+- State how many cases rest on a real input and how many you wrote yourself.
 
 ### Pipeline
 

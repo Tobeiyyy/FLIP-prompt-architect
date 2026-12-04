@@ -4,6 +4,13 @@ What changed for you as a user, newest first. Each entry is tested before it lan
 
 To update, see [Install](README.md#install).
 
+## 4.0.2 · 2026-12-04: a test set starts from your real inputs, also when you already have one
+
+- **It gets real inputs before it writes a case, also when it adds to a set you already have.** It takes the real ones it can reach (your conversation, your files, earlier runs) and asks you for more. Asked to extend an existing set, the version before wrote the new cases straight from the prompt in 2 of 2 test runs. This version asked first in 2 of 2.
+- **A set you already have keeps its file and its fields.** You get one line on each part that set still lacks.
+- **You read how many cases rest on a real input.** The hand-over gives that count and the count of cases it wrote itself.
+- **"Go" still skips the questions.** It builds at once and tells you that no case rests on a real input.
+
 ## 4.0 · 2026-12-04: one large skill becomes eight small ones, installed as one plugin
 
 This is the biggest change so far, so here is first why, then what.
