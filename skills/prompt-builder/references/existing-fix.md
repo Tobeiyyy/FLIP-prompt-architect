@@ -29,9 +29,8 @@ instead of a full B-audit:
 
 2. **Fix hierarchy (strict order — take the highest rung that applies):**
    a. Tighten or rewrite the causal instruction in place
-   b. DELETE the harmful, conflicting, or over-scoped instruction (REMOVE
-      blocks per the EDITS format — removal is a first-class
-      fix)
+   b. DELETE the harmful, conflicting, or over-scoped instruction (removal
+      is a first-class fix)
    c. Restructure the affected section if its architecture invites the
       failure
    d. Additive guard clause — ONLY for genuine gaps, with a one-line
@@ -48,8 +47,8 @@ instead of a full B-audit:
    this line is next") and left as it is. Removing a cause is no reason to
    put a new rule in its place: one is added only when the removal leaves
    the behavior undefined (rung d, with its justification). Every other
-   line of the prompt stays character for character (catalog:
-   orthogonal-edit).
+   line of the prompt stays character for
+   character.
 
 4. **Net-length discipline.** A misbehavior fix does not grow the prompt by
    default. Rungs a–c are typically length-neutral or negative. Growth
@@ -63,8 +62,8 @@ instead of a full B-audit:
    Academy, Introduction to evals › Iterate the prompt before you upgrade
    the model; tutorial Choosing the right Claude model; read 2026-11-23.)
 
-Deliver as EDITS & REVISIONS blocks, opening with the root-cause verdict:
-one line naming the cause class and the quoted culprit, then the blocks.
+Deliver the edits, opening with the root-cause verdict: one line naming
+the cause class and the quoted culprit, then the edits.
 
 **Verification-Request Detection (Scenario B sub-path):**
 
@@ -78,8 +77,8 @@ This is DIFF work. Do not open new findings. Protocol:
 1. Diff the returned artifact against the delivered blocks, one verdict per
    block: ✅ applied / 🟡 applied at wrong anchor or with altered text
    (quote the divergence) / 🔴 missing.
-2. For every non-✅, deliver the corrective block immediately in EDITS
-   format — do not merely describe the miss.
+2. For every non-✅, deliver the corrective block immediately — do not
+   merely describe the miss.
 3. New findings are out of scope EXCEPT 🔴-severity defects noticed en
    route, flagged in one line each. A verification pass that balloons into
    an uninvited full audit is a scope failure.

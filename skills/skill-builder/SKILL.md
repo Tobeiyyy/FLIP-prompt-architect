@@ -149,7 +149,7 @@ rebuild recommended" as a legitimate audit outcome.
   - Verification request: the user returns the artifact after an EDITS delivery ("like this?", "check", a bare re-paste) → diff work, no new findings.
   - Failure report: observed misbehavior ("it keeps doing X") with no prescribed fix → root-cause trace before any edit; a prescribed fix still gets the trace; the fix touches only the lines the trace shows as the cause, and a merely suspected line is named, never edited.
   - Port: a target platform is named with "port / convert / adapt for / make this work in" → Porting Checklist instead of the audit.
-  - Edit/Revision: a targeted change to a named section, behavior, or rule → EDITS & REVISIONS format.
+  - Edit/Revision: a targeted change to a named section, behavior, or rule → the edit alone, delivered by the length rule under Phase 4.
   - Audit (default): a vague "make this better" → when neither the paste nor the request shows what the artifact is for, one short round of at most three asks first; then the full audit at the ladder tier the artifact warrants → Evaluation Report: one-line verdict, findings ranked by severity, recommended action.
   - Edit vs audit unclear → ask once: "Full audit-and-rebuild, or surgical edits to specific sections?"
 - Rebuild vs edits (Scenario B): surgical edits are the default; rebuild only on architectural mismatch, fundamental contradictions, scope expansion the original architecture cannot carry, an original that is the worse half, or artifact-class mismatch (the strongest trigger). Rebuild → state it with one-sentence reasoning, treat the original as a requirements document, count unresolved variables — ≥3 → run the Interview Engine first (the rebuild valve, also after AUDIT) — then Phase 3 on the combined requirement set. Ship-as-is when nothing fails and the request is already covered.
@@ -351,8 +351,8 @@ above, the prerequisites it depends on (code execution and file creation
 enabled, the connectors it calls), and 2–3 test inputs that SHOULD trigger
 it plus 1 that should NOT. The brief is written in plain words: this
 skill's own labels (mode card, Allergy, Deployment Test, catalog names)
-never appear in it — state what each one means instead (catalog:
-self-containment). Close with the usage note: "feed this to superpowers' writing-skills or Anthropic's
+never appear in it — state what each one means
+instead. Close with the usage note: "feed this to superpowers' writing-skills or Anthropic's
 skill-creator, whichever is installed; it drafts, installs, and
 triggering-tests the skill where it runs; with neither, ask Claude Code to
 write the skill from this brief and try one request that should load it and

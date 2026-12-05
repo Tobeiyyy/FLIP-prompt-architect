@@ -62,8 +62,8 @@ from production system prompts — Claude Code, Cursor, v0 — Sep 2026):**
    a voice capsule: 5+ of the user's own samples, rules only where the
    pattern holds in 3+ of them, otherwise annotated excerpts; two
    registers become two labelled modes, never an average. No samples →
-   neutral default, disclosed; never claim a matched voice (catalog:
-   voice-from-memory).
+   neutral default, disclosed; never claim a matched
+   voice.
 10. **One term per concept, one instruction per sentence.** Inside a
     generated system prompt the same action uses the same word throughout
     (pick one of verify / check / confirm and keep it); a sentence that

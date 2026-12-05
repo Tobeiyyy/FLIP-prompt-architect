@@ -98,7 +98,7 @@ approves.
 **When the check triggers:**
 1. Do NOT silently generate N prompts. State the decomposition verdict with
    the criteria that fired.
-2. Produce a **Pipeline Blueprint** (format: references/output-formats.md) — station map,
+2. Produce a **Pipeline Blueprint** — station map,
    per-station Phase 0 verdict AND mode selection (each station walks
    artifact-class routing and the decision tree independently; stations need
    not share an artifact class), an interface contract per handoff, and a

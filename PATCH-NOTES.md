@@ -4,6 +4,14 @@ What changed for you as a user, newest first. Each entry is tested before it lan
 
 To update, see [Install](README.md#install).
 
+## 4.0.5 · 2026-12-05: "make this better" gets the audit at once
+
+- **Paste a prompt and say "make this better", and the reply is the audit.** The verdict comes first, then the findings and the fixes. The one question left, for an example of a bad result, moved to the last line.
+- **Before, it asked two or three questions and delivered nothing.** In 5 of 5 test runs the version before opened with questions such as "what goes wrong when you use it?" and "where does it run?". This version delivered the audit in 2 of 2.
+- **It still asks first when a rule depends on something only you know.** A refund limit, a list the assistant is said to have, who takes over a complaint: for those it asks one question before it writes the audit. Both test requests of that kind did so in 2 of 2 runs.
+- **Dead references are gone from the skills.** 18 places named a part that is no longer in the pack ("in EDITS format", a catalog name in brackets). They are cut or reworded, and the rules around them read as before.
+- **How it was tested:** the audit change on four requests, two runs each on the old and the new version, scored by a second model that did not know which was which: 33 and 36 points against 22 and 25 of 48. The cleanup on twelve requests, one run each, with one more reworded line than this release carries: 106 points against 110 of 144, every pair within one point, which is inside the spread between two runs of the same text.
+
 ## 4.0.4 · 2026-12-04: "can my Project do that?" gets an answer
 
 - **Asked what a Claude place can do, it answers the question.** "Can my Project read a folder on my PC?" or "can Cowork click on a site?" gets a yes or no, taken from the skill's own table of what each place can do, and the place that can do it.

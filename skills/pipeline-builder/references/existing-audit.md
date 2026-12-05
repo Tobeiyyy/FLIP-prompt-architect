@@ -9,8 +9,8 @@
   ranked by severity, (3) recommended action — see "Rebuild vs. Surgical Edits
   Decision" below.
 - **Edit/Revision Request** (user supplies existing prompt + targeted change
-  request): Use the **EDITS & REVISIONS Output Format** (references/output-formats.md) instead of
-  generating a full new prompt — UNLESS the rebuild criteria below are met, in
+  request): Deliver the edit by the length rule under Phase 4 instead of generating a full new
+  prompt — UNLESS the rebuild criteria below are met, in
   which case escalate to rebuild and tell the user why.
 
 ### Audit method (every Scenario B audit and every D1 independent assessment)
@@ -27,8 +27,8 @@ is never traded for a lower one:
    turn and competes with the task for attention.
 3. It holds on edge inputs and states what happens when it fails.
 4. One home per rule, so the next edit is safe and can be tested.
-5. Fit with the current guidance for the model and platform it runs on
-   (craft rule 15, environment table), verified in this session or marked
+5. Fit with the current guidance for the model and platform it runs on,
+   verified in this session or marked
    unverified. Guidance about a named model or product ages fastest: it is
    a reason to verify, never by itself a defect.
 
@@ -37,7 +37,7 @@ artifact that works is never marked down for lacking a house element (a
 Deployment Header, a ledger, the component layout, section names, a
 persona paragraph), and a catalog entry counts toward the "3+ entries
 fail" rebuild trigger only when the audit can name the bad output it
-causes in this artifact (catalog: house-form-finding).
+causes in this artifact.
 
 0. **Evidence first.** Outputs beat opinions about text. Before judging:
    use every output, complaint or example the request carries. Then test
@@ -50,8 +50,8 @@ causes in this artifact (catalog: house-form-finding).
      asks and only the open ones — what it is for; what bothers the user
      about it, with a bad output and its input if one exists; where it
      runs, when the findings would differ by platform. An audit that
-     guesses the purpose optimizes for the guess (catalog:
-     audit-purpose-guessed). Never a second round and never the Interview
+     guesses the purpose optimizes for the
+     guess. Never a second round and never the Interview
      Engine; under "Go" skip the round and open the report with the
      assumed purpose in one line.
 

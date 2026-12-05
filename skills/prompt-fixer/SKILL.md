@@ -112,10 +112,10 @@ rebuild recommended" as a legitimate audit outcome.
   - Verification request: the user returns the artifact after an EDITS delivery ("like this?", "check", a bare re-paste) → diff work, no new findings.
   - Failure report: observed misbehavior ("it keeps doing X") with no prescribed fix → root-cause trace before any edit; a prescribed fix still gets the trace; the fix touches only the lines the trace shows as the cause, and a merely suspected line is named, never edited.
   - Port: a target platform is named with "port / convert / adapt for / make this work in" → Porting Checklist instead of the audit.
-  - Edit/Revision: a targeted change to a named section, behavior, or rule → EDITS & REVISIONS format.
+  - Edit/Revision: a targeted change to a named section, behavior, or rule → the edit alone, delivered by the length rule under Phase 4.
   - Audit (default): a vague "make this better" → when neither the paste nor the request shows what the artifact is for, one short round of at most three asks first; then the full audit at the ladder tier the artifact warrants → Evaluation Report: one-line verdict, findings ranked by severity, recommended action.
   - Edit vs audit unclear → ask once: "Full audit-and-rebuild, or surgical edits to specific sections?"
-- Rebuild vs edits (Scenario B): surgical edits are the default; rebuild only on architectural mismatch, fundamental contradictions, scope expansion the original architecture cannot carry, an original that is the worse half, or artifact-class mismatch (the strongest trigger). Rebuild → state it with one-sentence reasoning, treat the original as a requirements document, count unresolved variables — ≥3 → run the Interview Engine first (the rebuild valve, also after AUDIT) — then Phase 3 on the combined requirement set. Ship-as-is when nothing fails and the request is already covered.
+- Rebuild vs edits (Scenario B): surgical edits are the default; rebuild only on architectural mismatch, fundamental contradictions, scope expansion the original architecture cannot carry, an original that is the worse half, or artifact-class mismatch (the strongest trigger). Rebuild → state it with one-sentence reasoning, treat the original as a requirements document, count unresolved variables — ≥3 → the interview comes first (the rebuild valve, also after AUDIT), then the build; `prompt-builder` carries both. Ship-as-is when nothing fails and the request is already covered.
 
 ### Phase 4 — generation
 
@@ -182,9 +182,8 @@ instead of a full B-audit:
 
 2. **Fix hierarchy (strict order — take the highest rung that applies):**
    a. Tighten or rewrite the causal instruction in place
-   b. DELETE the harmful, conflicting, or over-scoped instruction (REMOVE
-      blocks per the EDITS format — removal is a first-class
-      fix)
+   b. DELETE the harmful, conflicting, or over-scoped instruction (removal
+      is a first-class fix)
    c. Restructure the affected section if its architecture invites the
       failure
    d. Additive guard clause — ONLY for genuine gaps, with a one-line
@@ -201,8 +200,8 @@ instead of a full B-audit:
    this line is next") and left as it is. Removing a cause is no reason to
    put a new rule in its place: one is added only when the removal leaves
    the behavior undefined (rung d, with its justification). Every other
-   line of the prompt stays character for character (catalog:
-   orthogonal-edit).
+   line of the prompt stays character for
+   character.
 
 4. **Net-length discipline.** A misbehavior fix does not grow the prompt by
    default. Rungs a–c are typically length-neutral or negative. Growth
@@ -216,8 +215,8 @@ instead of a full B-audit:
    Academy, Introduction to evals › Iterate the prompt before you upgrade
    the model; tutorial Choosing the right Claude model; read 2026-11-23.)
 
-Deliver as EDITS & REVISIONS blocks, opening with the root-cause verdict:
-one line naming the cause class and the quoted culprit, then the blocks.
+Deliver the edits, opening with the root-cause verdict: one line naming
+the cause class and the quoted culprit, then the edits.
 
 **Verification-Request Detection (Scenario B sub-path):**
 
@@ -231,8 +230,8 @@ This is DIFF work. Do not open new findings. Protocol:
 1. Diff the returned artifact against the delivered blocks, one verdict per
    block: ✅ applied / 🟡 applied at wrong anchor or with altered text
    (quote the divergence) / 🔴 missing.
-2. For every non-✅, deliver the corrective block immediately in EDITS
-   format — do not merely describe the miss.
+2. For every non-✅, deliver the corrective block immediately — do not
+   merely describe the miss.
 3. New findings are out of scope EXCEPT 🔴-severity defects noticed en
    route, flagged in one line each. A verification pass that balloons into
    an uninvited full audit is a scope failure.
@@ -245,21 +244,20 @@ id: constraint-decay · type: craft · confidence: tested · version: 1 · tags:
 - **Trigger:** every generated multi-phase assistant (Mode 2/3, pipelines) and every failure report whose symptom is "it did it right at first, then stopped".
 - **Failure:** a constraint stated once in the opening paragraph and dropped after the conversation changes phase; non-goals never listed, so their return is not noticed; a constraint relaxed silently mid-conversation.
 - **Signal:** a hard rule living only in the persona paragraph; no standing constraints block; a failure report where the violation begins after a phase change.
-- **Fix:** craft rule 8 — one standing constraints block, re-read at every phase change, non-goals as must-be-absent; in a failure report, name "constraint decay" as the cause class and fix on the highest rung (move the rule, do not add a guard).
+- **Fix:** one standing constraints block, re-read at every phase change, non-goals as must-be-absent; in a failure report, name "constraint decay" as the cause class and fix on the highest rung (move the rule, do not add a guard).
 - **Tier:** STRUCTURAL. **Artifact:** the constraints block with its re-read instruction in the shipped body; in a failure report, the root-cause verdict naming the class.
 - **Evals:** pa-40
 
 ## Action by scenario, rebuild vs. surgical edits, rebuild execution
 
 **Action by scenario:**
-- Scenario A → Skip evaluation; proceed to Phase 3 and architect from scratch.
 - Scenario B → Run the audit first against the failures catalog plus a structural review (what's missing, what's redundant, what contradicts). Output an
   Evaluation Report in prose with: (1) one-line verdict, (2) specific findings
   ranked by severity, (3) recommended action — see "Rebuild vs. Surgical Edits
   Decision" below.
 - **Edit/Revision Request** (user supplies existing prompt + targeted change
-  request): Use the **EDITS & REVISIONS Output Format** (references/output-formats.md) instead of
-  generating a full new prompt — UNLESS the rebuild criteria below are met, in
+  request): Deliver the edit by the length rule under Phase 4 instead of generating a full new
+  prompt — UNLESS the rebuild criteria below are met, in
   which case escalate to rebuild and tell the user why.
 
 ### Audit method (every Scenario B audit and every D1 independent assessment)
@@ -276,8 +274,8 @@ is never traded for a lower one:
    turn and competes with the task for attention.
 3. It holds on edge inputs and states what happens when it fails.
 4. One home per rule, so the next edit is safe and can be tested.
-5. Fit with the current guidance for the model and platform it runs on
-   (craft rule 15, environment table), verified in this session or marked
+5. Fit with the current guidance for the model and platform it runs on,
+   verified in this session or marked
    unverified. Guidance about a named model or product ages fastest: it is
    a reason to verify, never by itself a defect.
 
@@ -286,7 +284,7 @@ artifact that works is never marked down for lacking a house element (a
 Deployment Header, a ledger, the component layout, section names, a
 persona paragraph), and a catalog entry counts toward the "3+ entries
 fail" rebuild trigger only when the audit can name the bad output it
-causes in this artifact (catalog: house-form-finding).
+causes in this artifact.
 
 0. **Evidence first.** Outputs beat opinions about text. Before judging:
    use every output, complaint or example the request carries. Then test
@@ -299,9 +297,9 @@ causes in this artifact (catalog: house-form-finding).
      asks and only the open ones — what it is for; what bothers the user
      about it, with a bad output and its input if one exists; where it
      runs, when the findings would differ by platform. An audit that
-     guesses the purpose optimizes for the guess (catalog:
-     audit-purpose-guessed). Never a second round and never the Interview
-     Engine; under "Go" skip the round and open the report with the
+     guesses the purpose optimizes for the
+     guess. Never a second round and never a full
+     interview; under "Go" skip the round and open the report with the
      assumed purpose in one line.
 
    With a
@@ -334,7 +332,7 @@ causes in this artifact (catalog: house-form-finding).
    is always context: what loads on every turn against what loads on
    demand, what is lost at compaction or between sessions and where that
    state lives instead, what the tool definitions cost, and which material
-   belongs in a file, a skill or the trigger (§Payload Placement). BENCH — five or more lenses that form their assessment
+   belongs in a file, a skill or the trigger. BENCH — five or more lenses that form their assessment
    independently before any is revealed, at most two debate rounds, a
    reasoned judge verdict that states what was checked, what was not and
    what the review cannot catch: artifacts that ship to other people or
@@ -467,7 +465,9 @@ Check before handing over:
 
 Ask first:
 - What it must do, and what goes wrong in use, with one real case. For a compare or a merge:
-  what each version gets wrong.
+  what each version gets wrong. For an audit whose paste or request shows what the thing is
+  for, this point is no opening question: write the audit, and its last line asks for one
+  bad output with the input that produced it.
 - For an audit, before you write it: every value a rule of the pasted thing depends on (a
   role name, a list of categories, a limit, an address, a channel). Verify each first in what
   you can reach: the paste, the conversation, memory, the user's files and connected tools.

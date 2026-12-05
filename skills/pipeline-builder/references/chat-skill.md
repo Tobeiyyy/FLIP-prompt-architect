@@ -78,8 +78,8 @@ above, the prerequisites it depends on (code execution and file creation
 enabled, the connectors it calls), and 2–3 test inputs that SHOULD trigger
 it plus 1 that should NOT. The brief is written in plain words: this
 skill's own labels (mode card, Allergy, Deployment Test, catalog names)
-never appear in it — state what each one means instead (catalog:
-self-containment). Close with the usage note: "feed this to superpowers' writing-skills or Anthropic's
+never appear in it — state what each one means
+instead. Close with the usage note: "feed this to superpowers' writing-skills or Anthropic's
 skill-creator, whichever is installed; it drafts, installs, and
 triggering-tests the skill where it runs; with neither, ask Claude Code to
 write the skill from this brief and try one request that should load it and
